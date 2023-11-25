@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
-
-class MyLogin extends StatefulWidget {
+import 'package:pharma/Screens/signUp.dart';
+class MyLogin extends StatelessWidget {
   const MyLogin({Key? key}) : super(key: key);
 
-  @override
-  _MyLoginState createState() => _MyLoginState();
-}
-
-class _MyLoginState extends State<MyLogin> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -36,7 +31,7 @@ class _MyLoginState extends State<MyLogin> {
                             decoration: InputDecoration(
                                 fillColor: Colors.grey.shade100,
                                 filled: true,
-                                hintText: "PhoneNumber",
+                                hintText: "Phone",
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 )),
@@ -68,7 +63,7 @@ class _MyLoginState extends State<MyLogin> {
                               ),
                               CircleAvatar(
                                 radius: 30,
-                                backgroundColor: Color(0xff4c505b),
+                                backgroundColor: Color(0xffB1568A),
                                 child: IconButton(
                                     color: Colors.white,
                                     onPressed: () {},
@@ -86,7 +81,10 @@ class _MyLoginState extends State<MyLogin> {
                             children: [
                               TextButton(
                                 onPressed: () {
-                                  Navigator.pushNamed(context, 'register');
+                                  Navigator.push(context, MaterialPageRoute(
+                                      builder: (BuildContext context) {
+                                    return MyRegister();
+                                  }));
                                 },
                                 child: Text(
                                   'Sign Up',
