@@ -39,17 +39,11 @@ class StartState extends State<SplashScreen> {
 
   Widget initWidget(BuildContext context) {
     return Scaffold(
-      body: 
-       Container(
+        body: Container(
       decoration: BoxDecoration(
         image: DecorationImage(
             image: AssetImage('assets/splash.jpg'), fit: BoxFit.cover),
       ),
-          
-            
-          
-        
-      ))
-    ;
+    ));
   }
 }

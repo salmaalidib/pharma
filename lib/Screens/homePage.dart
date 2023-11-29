@@ -1,0 +1,153 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:pharma/Components/categories.dart';
+
+class homePage extends StatefulWidget {
+  const homePage({super.key});
+
+  @override
+  State<homePage> createState() => _homePageState();
+}
+
+class _homePageState extends State<homePage> {
+  final List<String> categorie = [
+    "a",
+   "a",
+    "a",
+"a",
+    "a",
+    "a",
+
+  ];
+  
+  List<dynamic> selectCategories = [];
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+        home: Scaffold(
+      appBar: AppBar(
+        title: Text(
+          'Home Page',
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Color(0xffB1568A),
+      ),
+      body: ListView(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: TextField(
+              onChanged: (data) {},
+              onSubmitted: (data) async {
+                Navigator.pop(context);
+              },
+              decoration: InputDecoration(
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 20, horizontal: 24),
+                label: Text('search'),
+                suffixIcon: GestureDetector(
+                    onTap: () async {
+                      Navigator.pop(context);
+                    },
+                    child: Icon(Icons.search)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                hintText: 'Enter a (medicine/catogary)',
+              ),
+            ),
+          ),
+
+          Container(
+            alignment: Alignment.centerLeft,
+            padding: EdgeInsets.only(
+              left: 20,
+            ),
+            child: Text(
+              'categories',
+              style: TextStyle(
+                  color: Color.fromARGB(255, 0, 0, 0),
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700),
+            ),
+          ),
+          SizedBox(
+            height: 8,
+          ),
+          SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: categorie
+                    .map((category) => FilterChip(
+                        selected: selectCategories.contains(Category),
+                        label:Text(category),
+                        onSelected: (selected) {
+                          setState(() {
+                            if (selected) {
+                              selectCategories.add(category);
+                            } else {
+                              selectCategories.remove(category);
+                            }
+                          });
+                        }))
+                    .toList(),
+              )),
+          SizedBox(
+            height: 20,
+          ),
+          Container(
+            alignment: Alignment.centerLeft,
+            padding: EdgeInsets.only(
+              left: 20,
+            ),
+            child: Text(
+              'List of medicines',
+              style: TextStyle(
+                  color: Color.fromARGB(255, 0, 0, 0),
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+                itemCount: 10,
+                itemBuilder: (context, index) {
+                  return Card(
+                    elevation: 8.0,
+                    margin: const EdgeInsets.all(8.0),
+                    child: Container(
+                      decoration:
+                          const BoxDecoration(color: Colors.indigoAccent),
+                      child: const ListTile(
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
+                          title: Text(
+                            'name',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            'name',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold),
+                          )),
+                    ),
+                  );
+                }),
+          )
+          //  ListView(children: [
+          //    Container(
+
+          //     height: 100,
+          //     width: 250,h,
+          //     decoration: BoxDecoration(
+          //         color: Color(0xffFEE4D6), borderRadius: BorderRadius.circular(20)),
+          //   ),
+          //  ],)
+        ],
+      ),
+    ));
+  }
+}

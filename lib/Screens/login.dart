@@ -27,13 +27,13 @@ class MyLogin extends StatelessWidget {
                       child: Column(
                         children: [
                           TextField(
-                            style: TextStyle(color: Colors.black),
+                            style: TextStyle(color:  Color.fromARGB(255, 0, 0, 0)),
                             decoration: InputDecoration(
-                                fillColor: Colors.grey.shade100,
+                                fillColor: Color.fromARGB(255, 255, 255, 255),
                                 filled: true,
                                 hintText: "Phone",
                                 border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(30),
                                 )),
                           ),
                           SizedBox(
@@ -41,7 +41,7 @@ class MyLogin extends StatelessWidget {
                           ),
                           TextField(
                             style: TextStyle(),
-                            obscureText: true,
+                            obscureText: false,
                             decoration: InputDecoration(
                                 fillColor: Colors.grey.shade100,
                                 filled: true,

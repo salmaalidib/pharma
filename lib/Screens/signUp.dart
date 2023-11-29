@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pharma/Screens/login.dart';
+import 'package:pharma/Components/textField.dart';
 
 class MyRegister extends StatelessWidget {
   const MyRegister({Key? key}) : super(key: key);
@@ -37,76 +38,25 @@ class MyRegister extends StatelessWidget {
                       margin: EdgeInsets.only(left: 35, right: 35),
                       child: Column(
                         children: [
-                          TextField(
-                            style: TextStyle(color: Colors.grey.shade600),
-                            decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                hintText: "Name",
-                                hintStyle: TextStyle(color: Colors.grey.shade600),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                )),
-                          ),
+                          textField(text: 'First Name',B: false,),
                           SizedBox(
-                            height: 30,
+                            height: 10,
                           ),
-                          TextField(
-                            style: TextStyle(color:Colors.grey.shade600),
-                            decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                hintText: "Phone",
-                                hintStyle: TextStyle(color:Colors.grey.shade600),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                )),
-                          ),
+                          textField(text: 'Last Name',B: false,),
                           SizedBox(
-                            height: 30,
+                            height: 10,
                           ),
-                          TextField(
-                            style: TextStyle(color: Colors.grey.shade600),
-                            obscureText: true,
-                            decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                hintText: "Password",
-                                hintStyle: TextStyle(color: Colors.grey.shade600),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                )),
+
+                         textField(text: 'Email',B: false,),
+                          SizedBox(
+                            height: 10,
                           ),
+                         textField(text: 'phone',B: false,),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          
+                          textField(text: 'password',B: true,),
                           SizedBox(
                             height: 40,
                           ),
