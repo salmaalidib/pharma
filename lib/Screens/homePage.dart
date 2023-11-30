@@ -43,13 +43,13 @@ class _homePageState extends State<homePage> {
               },
               decoration: InputDecoration(
                 contentPadding:
-                    EdgeInsets.symmetric(vertical: 20, horizontal: 24),
-                label: Text('search'),
+                    const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
+                label: const Text('search'),
                 suffixIcon: GestureDetector(
                     onTap: () async {
                       Navigator.pop(context);
                     },
-                    child: Icon(Icons.search)),
+                    child: const Icon(Icons.search)),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
@@ -57,13 +57,12 @@ class _homePageState extends State<homePage> {
               ),
             ),
           ),
-
           Container(
             alignment: Alignment.centerLeft,
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               left: 20,
             ),
-            child: Text(
+            child: const Text(
               'categories',
               style: TextStyle(
                   color: Color.fromARGB(255, 0, 0, 0),
@@ -71,7 +70,7 @@ class _homePageState extends State<homePage> {
                   fontWeight: FontWeight.w700),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 8,
           ),
           SingleChildScrollView(
@@ -92,15 +91,15 @@ class _homePageState extends State<homePage> {
                         }))
                     .toList(),
               )),
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
           Container(
             alignment: Alignment.centerLeft,
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               left: 20,
             ),
-            child: Text(
+            child: const Text(
               'List of medicines',
               style: TextStyle(
                   color: Color.fromARGB(255, 0, 0, 0),
@@ -108,38 +107,36 @@ class _homePageState extends State<homePage> {
                   fontWeight: FontWeight.w700),
             ),
           ),
-          Expanded(
-            child: ListView.builder(
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  return Card(
-                    elevation: 8.0,
-                    margin: const EdgeInsets.all(8.0),
-                    child: Container(
-                      decoration:
-                          const BoxDecoration(color: Colors.indigoAccent),
-                      child: const ListTile(
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 10),
-                          title: Text(
-                            'name',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Text(
-                            'name',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold),
-                          )),
-                    ),
-                  );
-                }),
-          )
+            //  ListView.builder(
+            //     itemCount: 10,
+            //     itemBuilder: (context, index) {
+            //       return Card(
+            //         elevation: 8.0,
+            //         margin: const EdgeInsets.all(8.0),
+            //         child: Container(
+            //           decoration:
+            //               const BoxDecoration(color: Colors.indigoAccent),
+            //           child: const ListTile(
+            //               contentPadding: EdgeInsets.symmetric(
+            //                   horizontal: 10, vertical: 10),
+            //               title: Text(
+            //                 'name',
+            //                 style: TextStyle(
+            //                     color: Colors.white,
+            //                     fontWeight: FontWeight.bold),
+            //               ),
+            //               subtitle: Text(
+            //                 'name',
+            //                 style: TextStyle(
+            //                     color: Colors.white,
+            //                     fontWeight: FontWeight.bold),
+            //               )),
+            //         ),
+            //       );
+            //     }),
+          
           //  ListView(children: [
           //    Container(
-
           //     height: 100,
           //     width: 250,h,
           //     decoration: BoxDecoration(
