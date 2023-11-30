@@ -1,12 +1,9 @@
 
 import 'package:flutter/material.dart';
-import 'package:pharma/Screens/login.dart';
-import 'package:pharma/Screens/signUp.dart';
-import 'package:pharma/Screens/splash.dart';
 import 'Screens/homePage.dart';
 
 void main() {
-  runApp(pharma());
+  runApp(const pharma());
 }
 
 class pharma extends StatelessWidget {
@@ -14,8 +11,9 @@ class pharma extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: homePage(),
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomePage(),
     );
   }
 }
