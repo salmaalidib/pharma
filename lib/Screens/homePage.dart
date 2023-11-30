@@ -23,16 +23,15 @@ class _homePageState extends State<homePage> {
   List<dynamic> selectCategories = [];
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-        home: Scaffold(
+    return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Home Page',
           style: TextStyle(color: Colors.white),
         ),
-        backgroundColor: Color(0xffB1568A),
+        backgroundColor: const Color(0xffB1568A),
       ),
-      body: ListView(
+      body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(20.0),
@@ -74,7 +73,7 @@ class _homePageState extends State<homePage> {
             height: 8,
           ),
           SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+              scrollDirection: Axis.horizontal,    
               child: Row(
                 children: categorie
                     .map((category) => FilterChip(
@@ -88,9 +87,9 @@ class _homePageState extends State<homePage> {
                               selectCategories.remove(category);
                             }
                           });
-                        }))
+                        },),)
                     .toList(),
-              )),
+              ),),
           const SizedBox(
             height: 20,
           ),
@@ -107,34 +106,41 @@ class _homePageState extends State<homePage> {
                   fontWeight: FontWeight.w700),
             ),
           ),
-            //  ListView.builder(
-            //     itemCount: 10,
-            //     itemBuilder: (context, index) {
-            //       return Card(
-            //         elevation: 8.0,
-            //         margin: const EdgeInsets.all(8.0),
-            //         child: Container(
-            //           decoration:
-            //               const BoxDecoration(color: Colors.indigoAccent),
-            //           child: const ListTile(
-            //               contentPadding: EdgeInsets.symmetric(
-            //                   horizontal: 10, vertical: 10),
-            //               title: Text(
-            //                 'name',
-            //                 style: TextStyle(
-            //                     color: Colors.white,
-            //                     fontWeight: FontWeight.bold),
-            //               ),
-            //               subtitle: Text(
-            //                 'name',
-            //                 style: TextStyle(
-            //                     color: Colors.white,
-            //                     fontWeight: FontWeight.bold),
-            //               )),
-            //         ),
-            //       );
-            //     }),
-          
+             const SizedBox(
+            height: 20,
+          ),
+             Expanded(
+               child: ListView.builder(
+                      itemCount: 10,
+                      scrollDirection: Axis.vertical,
+                      shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Card(
+                        elevation: 8.0,
+                        margin: const EdgeInsets.all(8.0),
+                        child: Container(
+                          decoration:
+                              const BoxDecoration(color: Colors.indigoAccent),
+                          child: const ListTile(
+                              contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 10),
+                              title: Text(
+                                'name',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              subtitle: Text(
+                                'name',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
+                              )),
+                        ),
+                      );
+                    }),
+             ),
+     
           //  ListView(children: [
           //    Container(
           //     height: 100,
@@ -145,6 +151,6 @@ class _homePageState extends State<homePage> {
           //  ],)
         ],
       ),
-    ));
+    );
   }
 }
