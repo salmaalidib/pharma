@@ -1,3 +1,5 @@
+///Note : هذا المودل بدك تساوي متل المعلومت لي بيبعتلك ياها الباك 
+
 // class signModels {
 //   final String first_name;
 //   final String last_name;
