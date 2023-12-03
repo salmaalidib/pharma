@@ -2,8 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:pharma/Screens/login.dart';
 import 'package:pharma/Components/textField.dart';
 
-class MyRegister extends StatelessWidget {
-  const MyRegister({Key? key}) : super(key: key);
+class MyRegister extends StatefulWidget {
+ MyRegister({Key? key}) : super(key: key);
+
+  @override
+  State<MyRegister> createState() => _MyRegisterState();
+}
+
+class _MyRegisterState extends State<MyRegister> {
+  final TextEditingController _email = TextEditingController();
+
+  final TextEditingController _password = TextEditingController();
+
+  final TextEditingController _firstName = TextEditingController();
+
+  final TextEditingController _lastName = TextEditingController();
+
+  final TextEditingController _location = TextEditingController();
+
+  @override
+  void dispose() {
+    _email.clear();
+    _password.clear();
+    _firstName.clear();
+    _lastName.clear();
+    _location.clear();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +49,10 @@ class MyRegister extends StatelessWidget {
               padding: EdgeInsets.only(left: 35, top: 30),
               child: Text(
                 'Create\n  Account',
-                style: TextStyle(color: Color.fromARGB(255, 54, 3, 52),fontSize: 40, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                    color: Color.fromARGB(255, 54, 3, 52),
+                    fontSize: 40,
+                    fontWeight: FontWeight.w700),
               ),
             ),
             SingleChildScrollView(
@@ -38,25 +66,38 @@ class MyRegister extends StatelessWidget {
                       margin: EdgeInsets.only(left: 35, right: 35),
                       child: Column(
                         children: [
-                          textField(text: 'First Name',B: false,),
+                          textField(
+                            text: 'First Name',
+                            B: false,
+                          ),
                           SizedBox(
                             height: 10,
                           ),
-                          textField(text: 'Last Name',B: false,),
+                          textField(
+                            text: 'Last Name',
+                            B: false,
+                          ),
                           SizedBox(
                             height: 10,
                           ),
-
-                         textField(text: 'Email',B: false,),
+                          textField(
+                            text: 'Email',
+                            B: false,
+                          ),
                           SizedBox(
                             height: 10,
                           ),
-                         textField(text: 'phone',B: false,),
+                          textField(
+                            text: 'Password',
+                            B: false,
+                          ),
                           SizedBox(
                             height: 10,
                           ),
-                          
-                          textField(text: 'password',B: true,),
+                          textField(
+                            text: 'Pharmacy location',
+                            B: true,
+                          ),
                           SizedBox(
                             height: 40,
                           ),
@@ -90,7 +131,7 @@ class MyRegister extends StatelessWidget {
                             children: [
                               TextButton(
                                 onPressed: () {
-                                   Navigator.push(context, MaterialPageRoute(
+                                  Navigator.push(context, MaterialPageRoute(
                                       builder: (BuildContext context) {
                                     return MyLogin();
                                   }));

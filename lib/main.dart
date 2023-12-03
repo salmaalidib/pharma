@@ -1,6 +1,10 @@
 
 import 'package:flutter/material.dart';
+import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
+import 'package:pharma/Screens/login.dart';
 import 'Screens/homePage.dart';
+import 'package:provider/provider.dart';
+
 
 void main() {
   runApp(const pharma());
@@ -11,14 +15,17 @@ class pharma extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-    return MaterialApp(
-      home: homePage(),
-=======
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: HomePage(),
->>>>>>> 40cbde6378b78573f016ce775da9ec7ca2c62ba2
+
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create:(_)=>AuthenticationProvider()),
+       
+      ],
+      child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: MyLogin(),
+
+        ),
     );
   }
 }

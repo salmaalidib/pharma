@@ -1,9 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
 import 'package:pharma/Screens/signUp.dart';
-class MyLogin extends StatelessWidget {
+import 'package:pharma/Components/button.dart';
+import 'package:pharma/Utils/snack_message.dart';
+import 'package:provider/provider.dart';
+
+
+class MyLogin extends StatefulWidget {
   const MyLogin({Key? key}) : super(key: key);
 
   @override
+  State<MyLogin> createState() => _MyLoginState();
+}
+
+class _MyLoginState extends State<MyLogin> {
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
+
+  @override
+  void dispose() {
+    _email.clear();
+    _password.clear();
+    super.dispose();
+  }
+
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
@@ -27,11 +47,11 @@ class MyLogin extends StatelessWidget {
                       child: Column(
                         children: [
                           TextField(
-                            style: TextStyle(color:  Color.fromARGB(255, 0, 0, 0)),
+                            style:
+                                TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
                             decoration: InputDecoration(
-                                fillColor: Color.fromARGB(255, 255, 255, 255),
-                                filled: true,
-                                hintText: "Phone",
+                               
+                                hintText: "Email",
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 )),
@@ -39,40 +59,67 @@ class MyLogin extends StatelessWidget {
                           SizedBox(
                             height: 30,
                           ),
-                          TextField(
-                            style: TextStyle(),
-                            obscureText: false,
+                         TextField(
+                            style:
+                                TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
                             decoration: InputDecoration(
-                                fillColor: Colors.grey.shade100,
-                                filled: true,
+                               
+                             
                                 hintText: "Password",
                                 border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(30),
                                 )),
                           ),
                           SizedBox(
                             height: 40,
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Sign in',
-                                style: TextStyle(
-                                    fontSize: 27, fontWeight: FontWeight.w700),
-                              ),
-                              CircleAvatar(
-                                radius: 30,
-                                backgroundColor: Color(0xffB1568A),
-                                child: IconButton(
-                                    color: Colors.white,
-                                    onPressed: () {},
-                                    icon: Icon(
-                                      Icons.arrow_forward,
-                                    )),
-                              )
-                            ],
-                          ),
+                          Consumer<AuthenticationProvider>(
+                              builder: (context, auth, child) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (auth.resMessage != '') {
+                                showMessage(
+                                    message: auth.resMessage, context: context);
+                              }
+                            });
+                            return customButton(
+                              text: 'Sign In',
+                              tap: () {
+                                if (_email.text.isEmpty ||
+                                    _password.text.isEmpty) {
+                                  showMessage(
+                                      message: "All fields are required",
+                                      context: context);
+                                } else {
+                                  auth.loginUser(
+                                      email: _email.text.trim(),
+                                      password: _password.text.trim());
+                                }
+                              },
+                              status: auth.isLoading,
+                              context: context,
+                            );
+                          })
+                          // Row(
+                          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //   children: [
+                          //     Text(
+                          //       'Sign in',
+                          //       style: TextStyle(
+                          //           fontSize: 27, fontWeight: FontWeight.w700),
+                          //     ),
+                          //     CircleAvatar(
+                          //       radius: 30,
+                          //       backgroundColor: Color(0xffB1568A),
+                          //       child: IconButton(
+                          //           color: Colors.white,
+                          //           onPressed: () {},
+                          //           icon: Icon(
+                          //             Icons.arrow_forward,
+                          //           )),
+                          //     )
+                          //   ],
+                          // ),
+                          ,
                           SizedBox(
                             height: 40,
                           ),

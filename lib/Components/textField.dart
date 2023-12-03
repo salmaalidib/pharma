@@ -22,6 +22,7 @@ class textField extends StatelessWidget {
               color: Colors.black,
             ),
           ),
+          contentPadding: EdgeInsets.only(left: 8),
           hintText: text,
           hintStyle: TextStyle(color: Colors.grey.shade600),
           border: OutlineInputBorder(
