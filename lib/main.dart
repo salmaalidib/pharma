@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
 import 'package:pharma/Screens/login.dart';
+import 'package:pharma/Screens/welcomeScreen.dart';
 import 'Screens/homePage.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +24,7 @@ class pharma extends StatelessWidget {
       ],
       child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          home: MyLogin(),
+          home: welcomeScreen(),
 
         ),
     );
