@@ -2,7 +2,12 @@ import 'dart:convert';
 import 'package:pharma/Constants/Url.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
+import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
+import 'package:pharma/Screens/homePage.dart';
+import 'package:pharma/Screens/login.dart';
 import 'dart:io';
+
+import 'package:pharma/Utils/routers.dart';
 
 class AuthenticationProvider extends ChangeNotifier {
   //base url
@@ -50,6 +55,7 @@ class AuthenticationProvider extends ChangeNotifier {
         print(res);
         _isLoading = false;
         notifyListeners();
+        PageNavigator(ctx: context).nextPage(page: const MyLogin());
       }
     } on SocketException catch (_) {
       _isLoading = false;
@@ -67,6 +73,7 @@ class AuthenticationProvider extends ChangeNotifier {
   void loginUser({
     required String email,
     required String password,
+    BuildContext? context,
   }) async {
     _isLoading = true;
     notifyListeners();
@@ -88,6 +95,14 @@ class AuthenticationProvider extends ChangeNotifier {
         _isLoading = false;
         _resMessage = 'Login Successfully!';
         notifyListeners();
+        //save users data and then navigate to homepage
+        final userId = res['user']['id'];
+        final token = res['user']['token'];
+        print(userId);
+        print(token);
+        DatabaseProvider().saveToken(token);
+        DatabaseProvider().saveUserId(userId);
+        PageNavigator(ctx: context).nextPageOnly(page: const HomePage());
       } else {
         final res = json.decode(req.body);
         _resMessage = res['message'];
@@ -112,3 +127,10 @@ class AuthenticationProvider extends ChangeNotifier {
     }
   }
 }
+//  actions: [
+//           IconButton(
+//               onPressed: () {
+//                 DatabaseProvider().logOut(context);
+//               },
+//               icon: const Icon(Icons.exit_to_app))
+//         ],

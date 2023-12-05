@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
+import 'package:pharma/Screens/homePage.dart';
+import 'package:pharma/Utils/routers.dart';
 
 import 'login.dart';
 
@@ -28,8 +31,13 @@ class StartState extends State<SplashScreen> {
   }
 
   route() {
-    Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => MyLogin()));
+    DatabaseProvider().getToken().then((value) {
+      if (value == '') {
+        PageNavigator(ctx: context).nextPageOnly(page: const MyLogin());
+      }
+      else{
+           PageNavigator(ctx: context).nextPageOnly(page: const HomePage());}
+    });
   }
 
   @override
