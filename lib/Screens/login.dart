@@ -82,7 +82,7 @@ class _MyLoginState extends State<MyLogin> {
                               }
                             });
                             return customButton(
-                              text: 'Sign In',
+                              text: 'Login',
                               tap: () {
                                 if (_email.text.isEmpty ||
                                     _password.text.isEmpty) {
@@ -91,6 +91,7 @@ class _MyLoginState extends State<MyLogin> {
                                       context: context);
                                 } else {
                                   auth.loginUser(
+                                    context :context,
                                       email: _email.text.trim(),
                                       password: _password.text.trim());
                                 }

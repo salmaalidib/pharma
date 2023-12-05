@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:pharma/Components/button.dart';
+import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
 import 'package:pharma/Screens/login.dart';
 import 'package:pharma/Components/textField.dart';
+import 'package:pharma/Utils/snack_message.dart';
+import 'package:provider/provider.dart';
 
 class MyRegister extends StatefulWidget {
- MyRegister({Key? key}) : super(key: key);
+  MyRegister({Key? key}) : super(key: key);
 
   @override
   State<MyRegister> createState() => _MyRegisterState();
@@ -46,19 +50,19 @@ class _MyRegisterState extends State<MyRegister> {
         body: Stack(
           children: [
             Container(
-              padding: EdgeInsets.only(left: 35, top: 30),
+              padding: EdgeInsets.only(left: 35, top: 3),
               child: Text(
                 'Create\n  Account',
                 style: TextStyle(
                     color: Color.fromARGB(255, 54, 3, 52),
-                    fontSize: 40,
+                    fontSize: 35,
                     fontWeight: FontWeight.w700),
               ),
             ),
             SingleChildScrollView(
               child: Container(
                 padding: EdgeInsets.only(
-                    top: MediaQuery.of(context).size.height * 0.28),
+                    top: MediaQuery.of(context).size.height * 0.27),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -89,40 +93,52 @@ class _MyRegisterState extends State<MyRegister> {
                           ),
                           textField(
                             text: 'Password',
-                            B: false,
+                            B: true,
                           ),
                           SizedBox(
                             height: 10,
                           ),
                           textField(
                             text: 'Pharmacy location',
-                            B: true,
+                            B: false,
                           ),
                           SizedBox(
-                            height: 40,
+                            height: 30,
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Sign Up',
-                                style: TextStyle(
-                                    color: Color.fromARGB(255, 46, 0, 44),
-                                    fontSize: 27,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                              CircleAvatar(
-                                radius: 30,
-                                backgroundColor: Color(0xffB1568A),
-                                child: IconButton(
-                                    color: Colors.white,
-                                    onPressed: () {},
-                                    icon: Icon(
-                                      Icons.arrow_forward,
-                                    )),
-                              )
-                            ],
-                          ),
+                          Consumer<AuthenticationProvider>(
+                              builder: (context, auth, child) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (auth.resMessage != '') {
+                                showMessage(
+                                    message: auth.resMessage, context: context);
+                              }
+                            });
+                            return customButton(
+                              text: 'Register',
+                              tap: () {
+                                if (_email.text.isEmpty ||
+                                    _password.text.isEmpty ||
+                                    _firstName.text.isEmpty ||
+                                    _lastName.text.isEmpty ||
+                                    _location.text.isEmpty) {
+                                  showMessage(
+                                      message: "All fields are required",
+                                      context: context);
+                                } else {
+                                  auth.registerUser(
+                                      email: _email.text.trim(),
+                                      password: _password.text.trim(),
+                                      firstName: _firstName.text.trim(),
+                                      lastName: _lastName.text.trim(),
+                                      location: _location.text.trim(),
+                                      context: context);
+                                }
+                              },
+                              context: context,
+                              status: auth.isLoading,
+                              
+                            );
+                          }),
                           SizedBox(
                             height: 40,
                           ),
@@ -136,13 +152,16 @@ class _MyRegisterState extends State<MyRegister> {
                                     return MyLogin();
                                   }));
                                 },
-                                child: Text(
-                                  'Sign In',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                      decoration: TextDecoration.underline,
-                                      color: Color(0xff4c505b),
-                                      fontSize: 18),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(bottom: 7.0),
+                                  child: Text(
+                                    'Sign In',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                        decoration: TextDecoration.underline,
+                                        color: Color(0xff4c505b),
+                                        fontSize: 18),
+                                  ),
                                 ),
                                 style: ButtonStyle(),
                               ),
