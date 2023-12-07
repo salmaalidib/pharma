@@ -73,6 +73,7 @@ class _MyRegisterState extends State<MyRegister> {
                           textField(
                             text: 'First Name',
                             B: false,
+                          contoller: _firstName,
                           ),
                           SizedBox(
                             height: 10,
@@ -80,6 +81,7 @@ class _MyRegisterState extends State<MyRegister> {
                           textField(
                             text: 'Last Name',
                             B: false,
+                            contoller: _lastName,
                           ),
                           SizedBox(
                             height: 10,
@@ -87,6 +89,7 @@ class _MyRegisterState extends State<MyRegister> {
                           textField(
                             text: 'Email',
                             B: false,
+                            contoller: _email,
                           ),
                           SizedBox(
                             height: 10,
@@ -94,6 +97,7 @@ class _MyRegisterState extends State<MyRegister> {
                           textField(
                             text: 'Password',
                             B: true,
+                            contoller: _password,
                           ),
                           SizedBox(
                             height: 10,
@@ -101,6 +105,7 @@ class _MyRegisterState extends State<MyRegister> {
                           textField(
                             text: 'Pharmacy location',
                             B: false,
+                            contoller: _location,
                           ),
                           SizedBox(
                             height: 30,

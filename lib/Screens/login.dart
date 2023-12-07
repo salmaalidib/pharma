@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pharma/Components/textField.dart';
 import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
 import 'package:pharma/Screens/signUp.dart';
 import 'package:pharma/Components/button.dart';
@@ -46,32 +47,40 @@ class _MyLoginState extends State<MyLogin> {
                       margin: EdgeInsets.only(left: 35, right: 35),
                       child: Column(
                         children: [
-                          TextField(
-                            style:
-                                TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-                            decoration: InputDecoration(
-                               
-                                hintText: "Email",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(30),
-                                )),
-                          ),
-                          SizedBox(
+                          textField(
+                           text: 'Email' ,B: false, contoller: _email)
+                                           ,
+                                           SizedBox(
                             height: 30,
-                          ),
-                         TextField(
-                            style:
-                                TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-                            decoration: InputDecoration(
+                         ),
+                                                     textField(
+                           text: 'Password' ,B: true, contoller: _password)
+                        //   TextField(
+                        //     style:
+                        //         TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
+                        //     decoration: InputDecoration(
+                               
+                        //         hintText: "Email",
+                        //         border: OutlineInputBorder(
+                        //           borderRadius: BorderRadius.circular(30),
+                        //         )),
+                        //   ),
+                        //   SizedBox(
+                        //     height: 30,
+                        //   ),
+                        //  TextField(
+                        //     style:
+                        //         TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
+                        //     decoration: InputDecoration(
                                
                              
-                                hintText: "Password",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(30),
-                                )),
-                          ),
-                          SizedBox(
-                            height: 40,
+                        //         hintText: "Password",
+                        //         border: OutlineInputBorder(
+                        //           borderRadius: BorderRadius.circular(30),
+                        //         )),
+                        //   ),
+                          ,SizedBox(
+                            height: 20,
                           ),
                           Consumer<AuthenticationProvider>(
                               builder: (context, auth, child) {

@@ -16,7 +16,7 @@ Widget customButton(
       alignment: Alignment.center,
       decoration: BoxDecoration(
           color: status == false ? primary : Colors.grey,
-          borderRadius: BorderRadius.circular(8)),
+          borderRadius: BorderRadius.circular(18)),
       width: MediaQuery.of(context!).size.width,
       child: Text(status == false ? text! : 'Please Wait..',
           style: TextStyle(color: Colors.white, fontSize: 18)),

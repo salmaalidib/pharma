@@ -15,10 +15,10 @@ class AuthenticationProvider extends ChangeNotifier {
   bool _isLoading = false;
   String _resMessage = '';
 
-  //Getter
   bool get isLoading => _isLoading;
   String get resMessage => _resMessage;
 
+  //Getter
   void registerUser({
     required String email,
     required String password,
@@ -33,18 +33,19 @@ class AuthenticationProvider extends ChangeNotifier {
     String url = "$requestBaseUrl/auth/signUp/";
 
     final body = {
-      "first_Name": firstName,
-      "last_Name": lastName,
+      "first_name": firstName,
+      "last_name": lastName,
       "email": email,
       "password": password,
-      "Pharmacy_Location": location,
+      "pharmacy_location": location,
     };
     print(body);
-
+    print('object');
     try {
       http.Response req =
           await http.post(Uri.parse(url), body: json.encode(body));
       if (req.statusCode == 200 || req.statusCode == 201) {
+        print('object');
         final res = json.decode(req.body);
         print(res.body);
         _isLoading = false;
@@ -57,18 +58,15 @@ class AuthenticationProvider extends ChangeNotifier {
         notifyListeners();
         PageNavigator(ctx: context).nextPage(page: const MyLogin());
       }
-    } on SocketException catch (_) {
-      _isLoading = false;
-      _resMessage = "internet connection is not avilable";
-      notifyListeners();
     } catch (e) {
       _isLoading = false;
-      _resMessage = 'Please try again';
+      print("Error:$e");
+      _resMessage = 'Error:$e';
       notifyListeners();
     }
   }
 
-//login
+// login
 
   void loginUser({
     required String email,
@@ -91,17 +89,17 @@ class AuthenticationProvider extends ChangeNotifier {
           await http.post(Uri.parse(url), body: json.encode(body));
       if (req.statusCode == 200 || req.statusCode == 201) {
         final res = json.decode(req.body);
-        print(res.body);
+        debugPrint(res.body);
         _isLoading = false;
         _resMessage = 'Login Successfully!';
         notifyListeners();
         //save users data and then navigate to homepage
-        final userId = res['user']['id'];
-        final token = res['user']['token'];
-        print(userId);
+        // final userId = res['user']['id'];
+        final token = res['token'];
+        // print(userId);
         print(token);
         DatabaseProvider().saveToken(token);
-        DatabaseProvider().saveUserId(userId);
+        // DatabaseProvider().saveUserId(userId);
         PageNavigator(ctx: context).nextPageOnly(page: const HomePage());
       } else {
         final res = json.decode(req.body);
@@ -127,10 +125,10 @@ class AuthenticationProvider extends ChangeNotifier {
     }
   }
 }
-//  actions: [
-//           IconButton(
-//               onPressed: () {
-//                 DatabaseProvider().logOut(context);
-//               },
-//               icon: const Icon(Icons.exit_to_app))
-//         ],
+// //  actions: [
+// //           IconButton(
+// //               onPressed: () {
+// //                 DatabaseProvider().logOut(context);
+// //               },
+// //               icon: const Icon(Icons.exit_to_app))
+// //         ],

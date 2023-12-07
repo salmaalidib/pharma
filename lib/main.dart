@@ -25,7 +25,7 @@ class pharma extends StatelessWidget {
       ],
       child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          home: welcomeScreen(),
+          home: MyLogin(),
 
         ),
     );
