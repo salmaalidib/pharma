@@ -1,0 +1,143 @@
+import 'dart:math';
+import 'Widget/List.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:pharma/Styles/Colors.dart';
+import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
+
+class Home extends StatelessWidget {
+  const Home({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    var iconsList = [
+      'assets/icons/Tablets&Capsules.png',
+      'assets/icons/Liquids.png',
+      'assets/icons/Topical_preparation.png',
+      'assets/icons/Injections.png',
+    ];
+    var textLisr = [
+      'Tablets & Capsules',
+      'Liquids',
+      'Topical preparation',
+      'Injections',
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'MedShop',
+          style: TextStyle(color: Colors.white),
+        ),
+        actions: [
+          IconButton(
+              onPressed: () {},
+              icon: const Icon(CupertinoIcons.cart),
+              color: Color.fromARGB(255, 255, 255, 255)),
+          IconButton(
+              onPressed: () {
+                DatabaseProvider().logOut(context);
+              },
+              icon: const Icon(Icons.exit_to_app,
+                  color: Color.fromARGB(255, 255, 255, 255)))
+        ],
+        backgroundColor: const Color(0xffB1568A),
+      ),
+      body: SingleChildScrollView(
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: TextField(
+              onChanged: (data) {},
+              onSubmitted: (data) async {
+                Navigator.pop(context);
+              },
+              decoration: InputDecoration(
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                label: const Text('search'),
+                suffixIcon: GestureDetector(
+                    onTap: () async {
+                      Navigator.pop(context);
+                    },
+                    child: const Icon(Icons.search)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                hintText: 'Enter a (medicine/catogary)',
+              ),
+            ),
+          ),
+          Container(
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.only(
+              left: 20,
+            ),
+            child: const Text(
+              'Categories',
+              style: TextStyle(
+                  color: Color.fromARGB(255, 44, 4, 28),
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700),
+            ),
+          ),
+          const SizedBox(
+            height: 8,
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Padding(
+              padding: EdgeInsets.only(
+                left: 10,
+              ),
+              child: Row(
+                children: [
+                  for (var i = 0; i < 4; i++)
+                    Column(
+                      children: [
+                        InkWell(
+                          onTap: (){
+                            
+                          },
+                          child: Container(
+                            height: 80,
+                            width: 100,
+                            margin: EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: babyBej,
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                    color: Color.fromARGB(255, 195, 188, 188),
+                                    blurRadius: 4,
+                                    spreadRadius: 2)
+                              ],
+                            ),
+                            child: Padding(
+                                padding: EdgeInsets.all(8),
+                                child: Image.asset(iconsList[i])),
+                          ),
+                        ),
+                        Text(
+                          textLisr[i],
+                          style: TextStyle(
+                              color: Color.fromARGB(255, 44, 4, 28),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 35,
+          ),
+          listItem(),
+        ]),
+      ),
+    );
+  }
+}

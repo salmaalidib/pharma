@@ -40,19 +40,25 @@ class AuthenticationProvider extends ChangeNotifier {
       "pharmacy_location": location,
     };
     print(body);
-    print('object');
+
     try {
-      http.Response req =
-          await http.post(Uri.parse(url), body: json.encode(body));
+    http.Response req = await http.post(
+  Uri.parse(url),
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  },
+  body: jsonEncode(body),
+);
       if (req.statusCode == 200 || req.statusCode == 201) {
-        print('object');
-        final res = json.decode(req.body);
-        print(res.body);
+        print('سسسس');
+       final Map<String, dynamic> res = json.decode(req.body);
+        // print(res.body);
         _isLoading = false;
         _resMessage = 'Account created!';
         notifyListeners();
       } else {
-        final res = json.decode(req.body);
+       final Map<String, dynamic> res = json.decode(req.body);
         print(res);
         _isLoading = false;
         notifyListeners();
@@ -100,7 +106,7 @@ class AuthenticationProvider extends ChangeNotifier {
         print(token);
         DatabaseProvider().saveToken(token);
         // DatabaseProvider().saveUserId(userId);
-        PageNavigator(ctx: context).nextPageOnly(page: const HomePage());
+        PageNavigator(ctx: context).nextPageOnly(page:  HomePage());
       } else {
         final res = json.decode(req.body);
         _resMessage = res['message'];

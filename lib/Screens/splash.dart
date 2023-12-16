@@ -36,7 +36,7 @@ class StartState extends State<SplashScreen> {
         PageNavigator(ctx: context).nextPageOnly(page: const MyLogin());
       }
       else{
-           PageNavigator(ctx: context).nextPageOnly(page: const HomePage());}
+           PageNavigator(ctx: context).nextPageOnly(page:  HomePage());}
     });
   }
 
