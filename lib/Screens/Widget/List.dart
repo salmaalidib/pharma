@@ -5,6 +5,10 @@ import 'package:pharma/Utils/routers.dart';
 import 'package:pharma/Components/ItemScreen.dart';
 import 'package:pharma/Components/showDialog.dart';
 
+import 'list_component/add_to_cart_button.dart';
+import 'list_component/add_to_my_favorit.dart';
+import 'list_component/row_text.dart';
+
 class listItem extends StatelessWidget {
   var pNames = [
     'a',
@@ -55,117 +59,29 @@ class listItem extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                '- Commercial name: ',
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                'Panadol',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ),
+                          rowText('- Commercial name: ','Panadol'),
                           SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                '- Category: ',
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                'Tablets & Capsules',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ),
+                          rowText( '- Category: ', 'Tablets & Capsules')
+                         ,
                           SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                '- Company: ',
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                'UNIPHARMA',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ),
+                          rowText('- Company: ', 'UNIPHARMA')
+                          ,
                           SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                '- Quantity: ',
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                '200',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ),
+                          rowText('- Quantity: ', '200'),
                           SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                '- Date: ',
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                '14_8_2025',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ),
+                          rowText('- Date: ', '14_8_2025'),
                           SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                '- Price: ',
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                '5500',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ),
+                          rowText('- Price: ', '5500'),
                           SizedBox(
                             height: 20,
                           ),
@@ -179,47 +95,8 @@ class listItem extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  InkWell(
-                                    onTap: () {},
-                                    child: Container(
-                                      width: 150,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        color: primary,
-                                      ),
-                                      child: Center(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: Text(
-                                            'Add to cart',
-                                            style: TextStyle(
-                                                fontSize: 17,
-                                                color: Colors.white),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {},
-                                    child: Container(
-                                      width: 45,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        color: Colors.white,
-                                      ),
-                                      child: Center(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: Icon(
-                                            
-                                            Icons.favorite_border_outlined,
-                                            color: primary,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                  AddToCartButton(onTap: () {}),
+                                  AddToMyFavorit(onTap: () {}),
                                 ],
                               ),
                             ),
