@@ -1,28 +1,26 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:pharma/Components/ItemScreen.dart';
 import 'package:pharma/Components/button1.dart';
+import 'package:pharma/Components/showDialog.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Utils/routers.dart';
-import 'package:pharma/Components/ItemScreen.dart';
-import 'package:pharma/Components/showDialog.dart';
 
 import 'list_component/add_to_cart_button.dart';
 import 'list_component/add_to_my_favorit.dart';
 import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
-  var pNames = [
-    'a',
-    'b',
-    'c',
-    'd',
-    'e',
-  ];
-
+   listItem({
+    required this.items,
+     super.key,
+  });
+List<String> items;
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       scrollDirection: Axis.vertical,
-      itemCount: pNames.length,
+      itemCount: items.length,
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
@@ -59,7 +57,7 @@ class listItem extends StatelessWidget {
                               ],
                             ),
                           ),
-                          rowText('- Commercial name: ','Panadol'),
+                          rowText('- Commercial name: ',items[index]),
                           SizedBox(
                             height: 10,
                           ),
@@ -141,7 +139,7 @@ class listItem extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            'Panadol',
+                            items[index],
                             style: TextStyle(
                                 color: primary, fontWeight: FontWeight.w700),
                           ),
