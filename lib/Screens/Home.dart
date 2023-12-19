@@ -6,9 +6,41 @@ import 'package:flutter/services.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+   List<String> items = [
+    "Panadol",
+    "Vitacap",
+    "Chela_fer",
+    "Vitamen A",
+    "B 12",
+   ];
+
+   
+
+  List<String> filteredItems = [];
+  String _query = '';
+  void search(String query) {
+    setState(
+      () {
+        _query = query;
+
+        filteredItems = items
+            .where(
+              (item) => item.toLowerCase().contains(
+                    query.toLowerCase(),
+                  ),
+            )
+            .toList();
+      },
+    );
+  }
   @override
   Widget build(BuildContext context) {
     var iconsList = [
@@ -49,10 +81,12 @@ class Home extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(20.0),
             child: TextField(
-              onChanged: (data) {},
-              onSubmitted: (data) async {
-                Navigator.pop(context);
-              },
+               onChanged: (value) {
+            search(value);
+          },
+              // onSubmitted: (data) async {
+              //   Navigator.pop(context);
+              // },
               decoration: InputDecoration(
                 contentPadding:
                     const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
@@ -66,7 +100,9 @@ class Home extends StatelessWidget {
                   borderRadius: BorderRadius.circular(30),
                 ),
                 hintText: 'Enter a (medicine/catogary)',
+                
               ),
+              
             ),
           ),
           Container(
@@ -135,7 +171,7 @@ class Home extends StatelessWidget {
           SizedBox(
             height: 35,
           ),
-          listItem(),
+          listItem(items: filteredItems.isEmpty?items:filteredItems),
         ]),
       ),
     );
