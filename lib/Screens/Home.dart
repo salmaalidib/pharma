@@ -14,14 +14,14 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-   List<String> items = [
+  List<String> items = [
     "Panadol",
     "Vitacap",
     "Chela_fer",
     "Vitamen A",
     "B 12",
-   ];
-   
+  ];
+
   List<String> filteredItems = [];
   String _query = '';
   void search(String query) {
@@ -39,6 +39,7 @@ class _HomeState extends State<Home> {
       },
     );
   }
+
   @override
   Widget build(BuildContext context) {
     var iconsList = [
@@ -79,9 +80,9 @@ class _HomeState extends State<Home> {
           Padding(
             padding: const EdgeInsets.all(20.0),
             child: TextField(
-               onChanged: (value) {
-            search(value);
-          },
+              onChanged: (value) {
+                search(value);
+              },
               // onSubmitted: (data) async {
               //   Navigator.pop(context);
               // },
@@ -98,9 +99,7 @@ class _HomeState extends State<Home> {
                   borderRadius: BorderRadius.circular(30),
                 ),
                 hintText: 'Enter a (medicine/catogary)',
-                
               ),
-              
             ),
           ),
           Container(
@@ -131,9 +130,7 @@ class _HomeState extends State<Home> {
                     Column(
                       children: [
                         InkWell(
-                          onTap: (){
-                            
-                          },
+                          onTap: () {},
                           child: Container(
                             height: 80,
                             width: 100,
@@ -169,9 +166,10 @@ class _HomeState extends State<Home> {
           SizedBox(
             height: 35,
           ),
-          listItem(items: filteredItems.isEmpty?items:filteredItems),
+          listItem(items: filteredItems.isEmpty ? items : filteredItems),
         ]),
       ),
     );
   }
 }
+ 
