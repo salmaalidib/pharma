@@ -21,9 +21,7 @@ class _HomeState extends State<Home> {
     "Vitamen A",
     "B 12",
    ];
-
    
-
   List<String> filteredItems = [];
   String _query = '';
   void search(String query) {

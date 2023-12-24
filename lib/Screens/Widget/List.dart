@@ -16,15 +16,18 @@ class listItem extends StatelessWidget {
     super.key,
   });
   List<String> items;
-  List<String> images = [
+ 
+  @override
+  Widget build(BuildContext context) {
+     List<String> images = [
     "assets/icons/panadol.png",
     "assets/icons/a-190.png",
     "assets/icons/download.png",
     "assets/icons/download.png",
     "assets/icons/download.png",
   ];
-  @override
-  Widget build(BuildContext context) {
+   
+
     return ListView.builder(
       scrollDirection: Axis.vertical,
       itemCount: items.length,
@@ -156,9 +159,11 @@ class listItem extends StatelessWidget {
                     ),
                     Padding(
                       padding: const EdgeInsets.all(16.0),
-                      child: Icon(
-                        Icons.favorite_border,
-                        color: primary,
+                      child: InkWell(
+                        child: Icon(
+                          Icons.favorite_border,
+                          color: primary,
+                        ),
                       ),
                     ),
                   ],
