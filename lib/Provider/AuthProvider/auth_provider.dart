@@ -100,6 +100,7 @@ class AuthenticationProvider extends ChangeNotifier {
         body: jsonEncode(body),
       );
       if (req.statusCode == 200 || req.statusCode == 201) {
+        
         final res = json.decode(req.body);
         print('salma');
         _isLoading = false;

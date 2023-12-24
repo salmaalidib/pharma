@@ -129,6 +129,7 @@ class listItem extends StatelessWidget {
                 boxShadow: [
                   BoxShadow(
                       color: Color.fromARGB(255, 209, 203, 203),
+                      //  color: Color.fromARGB(255, 253, 251, 251),
                       blurRadius: 3,
                       spreadRadius: 2)
                 ],
