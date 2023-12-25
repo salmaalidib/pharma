@@ -55,7 +55,7 @@ class listItem extends StatelessWidget {
                                   child: Stack(
                                     children: [
                                       Center(
-                                        child: Image.asset(images[index]),
+                                        child: Image.asset(snapshot.data![index].image),
                                       ),
                                       SizedBox(
                                         height: 20,
@@ -72,7 +72,7 @@ class listItem extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                rowText('- Commercial name: ',   snapshot.data![index].scientific_name,),
+                                rowText('- Commercial name: ',   snapshot.data![index].scientificName,),
                                 SizedBox(
                                   height: 10,
                                 ),
@@ -156,12 +156,12 @@ class listItem extends StatelessWidget {
                             child: Column(
                               children: [
                                 Text(
-                                 snapshot.data![index].scientific_name,
+                                 snapshot.data![index].scientificName,
                                   style: TextStyle(
                                       color: primary,
                                       fontWeight: FontWeight.w700),
                                 ),
-                                Text(  snapshot.data![index].price,),
+                                Text( snapshot.data![index].price as String ),
                               ],
                             ),
                           ),

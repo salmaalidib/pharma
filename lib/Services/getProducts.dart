@@ -9,13 +9,22 @@ import 'package:pharma/helper/api.dart';
 class AllProductsService {
   final requestBaseUrl = UrlApp.baseUrl;
   Future<List<productModel>> getProducts() async {
-  List<dynamic> data = await Api().get(url: '$requestBaseUrl/products');
+    List<dynamic> data = await Api().get(url: '$requestBaseUrl/products');
 
-    
     List<productModel> productsList = [];
-    for (int i = 0; i < data.length; i++) {
-      productsList.add(productModel.fromJson(data[i]));
+    try {
+      for (int i = 0; i < data.length; i++) {
+        print('Data length: ${data.length}');
+
+        productsList.add(productModel.fromJson(data[i]));
+        print('object');
+      }
+      print('salmaa');
+      print(productsList.first);
+      return productsList;
+    } catch (e) {
+      print('Error converting JSON to productModel: $e');
     }
-    return productsList;
+      return productsList;
   }
 }

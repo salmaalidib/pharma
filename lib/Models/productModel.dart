@@ -1,37 +1,39 @@
 ///Note : هذا المودل بدك تساوي متل المعلومت لي بيبعتلك ياها الباك
 
 class productModel {
-  final String id;
-  final String scientific_name;
-  final String commercial_name;
+  final int id;
+  final String scientificName;
+  final String commercialName;
   final String category;
   final String company;
-  final String quantity;
+  final int quantity;
   final String date;
-  final String price;
-  
+  final int price;
+  final String image;
+
   productModel({
     required this.id,
-    required this.scientific_name,
-    required this.commercial_name,
+    required this.scientificName,
+    required this.commercialName,
     required this.category,
     required this.company,
     required this.quantity,
     required this.date,
     required this.price,
-    
+    required this.image,
   });
 
-  factory productModel.fromJson(jsonData) {
+  factory productModel.fromJson(Map<String, dynamic> jsonData) {
     return productModel(
-        id: jsonData['id'],
-        scientific_name: jsonData['scientific_name'],
-        commercial_name: jsonData['commercial_name'],
-        category: jsonData['category'],
-        company: jsonData['company'],
-        quantity: jsonData['quantity'],
-        date: jsonData['date'],
-        price: jsonData['price'],
-        );
+      id: jsonData['id'] as int,
+      scientificName: jsonData['scientific_name'] as String,
+      commercialName: jsonData['commercial_name'] as String,
+      category: jsonData['category'] as String,
+      company: jsonData['company'] as String,
+      quantity: jsonData['quantity'] as int,
+      date: jsonData['date'] as String,
+      price: jsonData['price'] as int,
+      image: jsonData['image'] as String,
+    );
   }
 }
