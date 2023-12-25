@@ -14,11 +14,11 @@ import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
   listItem({
-    // required this.items,
+    // required this.product,
     super.key,
   });
   // List<String> items;
-
+  // productModel product;
   @override
   Widget build(BuildContext context) {
     List<String> images = [
@@ -33,9 +33,10 @@ class listItem extends StatelessWidget {
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
+          List<productModel> proudcts = snapshot.data!;
           return ListView.builder(
             scrollDirection: Axis.vertical,
-            itemCount:snapshot.data!.length,
+            itemCount: proudcts.length,
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
@@ -55,7 +56,8 @@ class listItem extends StatelessWidget {
                                   child: Stack(
                                     children: [
                                       Center(
-                                        child: Image.asset(images[index]),
+                                        child: Image.asset(
+                                            snapshot.data![index].image),
                                       ),
                                       SizedBox(
                                         height: 20,
@@ -72,19 +74,25 @@ class listItem extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                rowText('- Commercial name: ',   snapshot.data![index].scientificName,),
+                                rowText(
+                                  '- Commercial name: ',
+                                  snapshot.data![index].commercialName,
+                                ),
                                 SizedBox(
                                   height: 10,
                                 ),
-                                rowText('- Category: ', 'Tablets & Capsules'),
+                                rowText('- Category: ',
+                                    snapshot.data![index].category),
                                 SizedBox(
                                   height: 10,
                                 ),
-                                rowText('- Company: ', 'UNIPHARMA'),
+                                rowText('- Company: ',
+                                    snapshot.data![index].company),
                                 SizedBox(
                                   height: 10,
                                 ),
-                                rowText('- Quantity: ', '200'),
+                                rowText('- Quantity: ',
+                                    "${snapshot.data![index].quantity}"),
                                 SizedBox(
                                   height: 10,
                                 ),
@@ -92,7 +100,8 @@ class listItem extends StatelessWidget {
                                 SizedBox(
                                   height: 10,
                                 ),
-                                rowText('- Price: ', '5500'),
+                                rowText('- Price: ',
+                                    "${snapshot.data![index].price}"),
                                 SizedBox(
                                   height: 20,
                                 ),
@@ -149,19 +158,23 @@ class listItem extends StatelessWidget {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(1.0),
-                            child: Image.asset(images[index]),
+                            child: Image.asset(
+                              snapshot.data![index].image,
+                            ),
                           ),
                           Padding(
                             padding: const EdgeInsets.all(18.0),
                             child: Column(
                               children: [
                                 Text(
-                                 snapshot.data![index].scientificName,
+                                  snapshot.data![index].commercialName,
                                   style: TextStyle(
                                       color: primary,
                                       fontWeight: FontWeight.w700),
                                 ),
-                                Text(  "${snapshot.data![index].price}",),
+                                Text(
+                                  "${snapshot.data![index].price}",
+                                ),
                               ],
                             ),
                           ),

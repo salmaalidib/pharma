@@ -1,4 +1,6 @@
 import 'dart:math';
+import 'package:pharma/Models/productModel.dart';
+
 import 'Widget/List.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,7 @@ class Home extends StatefulWidget {
 
   @override
   State<Home> createState() => _HomeState();
+  
 }
 
 class _HomeState extends State<Home> {
@@ -21,7 +24,7 @@ class _HomeState extends State<Home> {
     "Vitamen A",
     "B 12",
   ];
-
+  
   List<String> filteredItems = [];
   String _query = '';
   void search(String query) {
@@ -167,6 +170,7 @@ class _HomeState extends State<Home> {
             height: 35,
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
+        
            listItem(),
         ]),
       ),
