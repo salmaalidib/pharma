@@ -9,7 +9,8 @@ class Api {
     print(response.statusCode);
     if (response.statusCode == 200 || response.statusCode == 201) {
       print(response.body);
-      return jsonDecode(response.body);
+      var jsonRespons=jsonDecode(response.body);
+      return jsonRespons[0];
     } else {
       throw Exception(
           'there is problem with status code ${response.statusCode}');
