@@ -166,7 +166,8 @@ class _HomeState extends State<Home> {
           SizedBox(
             height: 35,
           ),
-          listItem(items: filteredItems.isEmpty ? items : filteredItems),
+          // listItem(items: filteredItems.isEmpty ? items : filteredItems),
+           listItem(),
         ]),
       ),
     );
