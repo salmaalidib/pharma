@@ -1,37 +1,57 @@
-///Note : هذا المودل بدك تساوي متل المعلومت لي بيبعتلك ياها الباك
+import 'dart:convert';
 
 class productModel {
-  final String id;
-  final String scientific_name;
-  final String commercial_name;
-  final String category;
-  final String company;
-  final String quantity;
-  final String date;
-  final String price;
-  
-  productModel({
-    required this.id,
-    required this.scientific_name,
-    required this.commercial_name,
-    required this.category,
-    required this.company,
-    required this.quantity,
-    required this.date,
-    required this.price,
-    
-  });
+    final int id;
+    final String scientificName;
+    final String commercialName;
+    final String category;
+    final String company;
+    final int quantity;
+    final DateTime date;
+    final int price;
+    final DateTime createdAt;
+    final DateTime updatedAt;
 
-  factory productModel.fromJson(jsonData) {
-    return productModel(
-        id: jsonData['id'],
-        scientific_name: jsonData['scientific_name'],
-        commercial_name: jsonData['commercial_name'],
-        category: jsonData['category'],
-        company: jsonData['company'],
-        quantity: jsonData['quantity'],
-        date: jsonData['date'],
-        price: jsonData['price'],
-        );
-  }
+    productModel({
+        required this.id,
+        required this.scientificName,
+        required this.commercialName,
+        required this.category,
+        required this.company,
+        required this.quantity,
+        required this.date,
+        required this.price,
+        required this.createdAt,
+        required this.updatedAt,
+    });
+
+    factory productModel.fromRawJson(String str) => productModel.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory productModel.fromJson(Map<String, dynamic> json) => productModel(
+        id: json["id"],
+        scientificName: json["scientific_name"],
+        commercialName: json["commercial_name"],
+        category: json["category"],
+        company: json["company"],
+        quantity: json["quantity"],
+        date: DateTime.parse(json["date"]),
+        price: json["price"],
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "scientific_name": scientificName,
+        "commercial_name": commercialName,
+        "category": category,
+        "company": company,
+        "quantity": quantity,
+        "date": "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+        "price": price,
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
+    };
 }

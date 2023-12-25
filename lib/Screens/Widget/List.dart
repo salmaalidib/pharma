@@ -14,10 +14,10 @@ import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
   listItem({
-    required this.items,
+    // required this.items,
     super.key,
   });
-  List<String> items;
+  // List<String> items;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +72,7 @@ class listItem extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                rowText('- Commercial name: ',   snapshot.data![index].scientific_name,),
+                                rowText('- Commercial name: ',   snapshot.data![index].scientificName,),
                                 SizedBox(
                                   height: 10,
                                 ),
@@ -156,12 +156,12 @@ class listItem extends StatelessWidget {
                             child: Column(
                               children: [
                                 Text(
-                                 snapshot.data![index].scientific_name,
+                                 snapshot.data![index].scientificName,
                                   style: TextStyle(
                                       color: primary,
                                       fontWeight: FontWeight.w700),
                                 ),
-                                Text(  snapshot.data![index].price,),
+                                Text(  "${snapshot.data![index].price}",),
                               ],
                             ),
                           ),
