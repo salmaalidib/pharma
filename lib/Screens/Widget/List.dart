@@ -55,7 +55,7 @@ class listItem extends StatelessWidget {
                                   child: Stack(
                                     children: [
                                       Center(
-                                        child: Image.asset(snapshot.data![index].),
+                                        child: Image.asset(images[index]),
                                       ),
                                       SizedBox(
                                         height: 20,
