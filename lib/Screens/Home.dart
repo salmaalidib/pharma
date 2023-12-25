@@ -24,7 +24,7 @@ class _HomeState extends State<Home> {
     "Vitamen A",
     "B 12",
   ];
-  
+  List<productModel> products=[];
   List<String> filteredItems = [];
   String _query = '';
   void search(String query) {
@@ -171,7 +171,7 @@ class _HomeState extends State<Home> {
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
         
-           listItem(),
+           listItem(products: products),
         ]),
       ),
     );

@@ -1,23 +1,19 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:pharma/Components/ItemScreen.dart';
-import 'package:pharma/Components/button1.dart';
-import 'package:pharma/Components/showDialog.dart';
 import 'package:pharma/Models/productModel.dart';
 import 'package:pharma/Services/getProducts.dart';
 import 'package:pharma/Styles/Colors.dart';
-import 'package:pharma/Utils/routers.dart';
-
 import 'list_component/add_to_cart_button.dart';
 import 'list_component/add_to_my_favorit.dart';
 import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
   listItem({
-    // required this.product,
+     required this.products,
     super.key,
   });
   // List<String> items;
+  List<productModel> products;
   // productModel product;
   @override
   Widget build(BuildContext context) {
@@ -33,10 +29,10 @@ class listItem extends StatelessWidget {
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          List<productModel> proudcts = snapshot.data!;
+           products = snapshot.data!;
           return ListView.builder(
             scrollDirection: Axis.vertical,
-            itemCount: proudcts.length,
+            itemCount: products.length,
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
