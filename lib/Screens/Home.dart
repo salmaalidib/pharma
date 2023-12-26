@@ -1,5 +1,9 @@
 import 'dart:math';
+import 'package:pharma/Components/ItemScreen.dart';
 import 'package:pharma/Models/productModel.dart';
+import 'package:pharma/Screens/Widget/Cont_category.dart';
+import 'package:pharma/Services/categoriesService.dart';
+import 'package:pharma/Services/getProducts.dart';
 
 import 'Widget/List.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,7 +17,6 @@ class Home extends StatefulWidget {
 
   @override
   State<Home> createState() => _HomeState();
-  
 }
 
 class _HomeState extends State<Home> {
@@ -24,7 +27,7 @@ class _HomeState extends State<Home> {
     "Vitamen A",
     "B 12",
   ];
-  List<productModel> products=[];
+  List<productModel> products = [];
   List<String> filteredItems = [];
   String _query = '';
   void search(String query) {
@@ -129,39 +132,28 @@ class _HomeState extends State<Home> {
               ),
               child: Row(
                 children: [
-                  for (var i = 0; i < 4; i++)
-                    Column(
-                      children: [
-                        InkWell(
-                          onTap: () {},
-                          child: Container(
-                            height: 80,
-                            width: 100,
-                            margin: EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: babyBej,
-                              borderRadius: BorderRadius.circular(10),
-                              boxShadow: [
-                                BoxShadow(
-                                    color: Color.fromARGB(255, 195, 188, 188),
-                                    blurRadius: 4,
-                                    spreadRadius: 2)
-                              ],
-                            ),
-                            child: Padding(
-                                padding: EdgeInsets.all(8),
-                                child: Image.asset(iconsList[i])),
-                          ),
-                        ),
-                        Text(
-                          textLisr[i],
-                          style: TextStyle(
-                              color: Color.fromARGB(255, 44, 4, 28),
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500),
-                        ),
-                      ],
-                    ),
+                 Salma(
+                    text: textLisr[0],
+                    image: iconsList[0],
+                    onTap: () {
+                       Navigator.push(context,
+                      MaterialPageRoute(builder: (BuildContext context) {
+                    return ItemScreen();
+                  }));
+                    },
+                  ),
+                  Salma(
+                    text: textLisr[1],
+                    image: iconsList[1],
+                  ),
+                  Salma(
+                    text: textLisr[2],
+                    image: iconsList[2],
+                  ),
+                  Salma(
+                    text: textLisr[3],
+                    image: iconsList[3],
+                  )
                 ],
               ),
             ),
@@ -170,11 +162,10 @@ class _HomeState extends State<Home> {
             height: 35,
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
-        
-           listItem(products: products),
+
+          listItem(products: products),
         ]),
       ),
     );
   }
 }
- 

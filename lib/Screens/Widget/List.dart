@@ -9,7 +9,7 @@ import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
   listItem({
-     required this.products,
+    required this.products,
     super.key,
   });
   // List<String> items;
@@ -29,14 +29,14 @@ class listItem extends StatelessWidget {
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-           products = snapshot.data!;
+          products = snapshot.data!;
           return ListView.builder(
             scrollDirection: Axis.vertical,
             itemCount: products.length,
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
-              return InkWell(
+              return GestureDetector(
                 onTap: () {
                   showDialog(
                       context: context,
@@ -51,9 +51,15 @@ class listItem extends StatelessWidget {
                                 Container(
                                   child: Stack(
                                     children: [
-                                      Center(
-                                        child: Image.asset(
-                                            snapshot.data![index].image),
+                                      Padding(
+                                        padding: const EdgeInsets.all(25.0),
+                                        child: Center(
+                                          child: Image.network(
+                                            "http://10.0.2.2:8000/storage/${snapshot.data![index].image}",
+                                            height: 200,
+                                            // images[index]
+                                          ),
+                                        ),
                                       ),
                                       SizedBox(
                                         height: 20,
@@ -75,26 +81,34 @@ class listItem extends StatelessWidget {
                                   snapshot.data![index].commercialName,
                                 ),
                                 SizedBox(
-                                  height: 10,
+                                  height: 5,
+                                ),
+                                rowText(
+                                  '- Scientific name: ',
+                                  snapshot.data![index].scientificName,
+                                ),
+                                SizedBox(
+                                  height: 5,
                                 ),
                                 rowText('- Category: ',
                                     snapshot.data![index].category),
                                 SizedBox(
-                                  height: 10,
+                                  height: 5,
                                 ),
                                 rowText('- Company: ',
                                     snapshot.data![index].company),
                                 SizedBox(
-                                  height: 10,
+                                  height: 5,
                                 ),
                                 rowText('- Quantity: ',
                                     "${snapshot.data![index].quantity}"),
                                 SizedBox(
-                                  height: 10,
+                                  height: 5,
                                 ),
-                                rowText('- Date: ', '14_8_2025'),
+                                rowText('- Date: ',
+                                    "${snapshot.data![index].date}"),
                                 SizedBox(
-                                  height: 10,
+                                  height: 5,
                                 ),
                                 rowText('- Price: ',
                                     "${snapshot.data![index].price}"),
@@ -136,15 +150,10 @@ class listItem extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(40),
                       color: Color.fromARGB(255, 253, 251, 251),
-                      // color: Color.fromARGB(255, 229, 192, 216),
-                      // color:babyPink,
                       boxShadow: [
                         BoxShadow(
                           color: primary,
-                          // color: Color.fromARGB(255, 209, 203, 203),
-                          //  color: Color.fromARGB(255, 253, 251, 251),
                           blurRadius: 3,
-                          // spreadRadius: 1
                         )
                       ],
                     ),
@@ -154,8 +163,8 @@ class listItem extends StatelessWidget {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(1.0),
-                            child: Image.asset(
-                              snapshot.data![index].image,
+                            child: Image.network(
+                             "http://10.0.2.2:8000/storage/${snapshot.data![index].image}",
                             ),
                           ),
                           Padding(

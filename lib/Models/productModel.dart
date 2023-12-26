@@ -7,7 +7,8 @@ class productModel {
   final String category;
   final String company;
   final int quantity;
-  final DateTime date;
+  // final DateTime date;
+  final String date;
   final int price;
   final String image;
   final DateTime createdAt;
@@ -39,7 +40,8 @@ class productModel {
         category: json["category"],
         company: json["company"],
         quantity: json["quantity"],
-        date: DateTime.parse(json["date"]),
+        // date: DateTime.parse(json["date"]),
+        date: json["date"],
         price: json["price"],
         image: json["image_path"],
         createdAt: DateTime.parse(json["created_at"]),
@@ -53,9 +55,10 @@ class productModel {
         "category": category,
         "company": company,
         "quantity": quantity,
-        "image_path":image,
-        "date":
-            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+        "image_path": image,
+        // "date":
+        //     "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+        "date": date,
         "price": price,
         "created_at": createdAt.toIso8601String(),
         "updated_at": updatedAt.toIso8601String(),
