@@ -9,13 +9,13 @@ import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
   listItem({
-    // required this.selectedCategory,
+    required this.selectedCategory,
     required this.products,
     super.key,
   });
   // List<String> items;
   List<productModel> products;
-  // String selectedCategory;
+  String selectedCategory;
   // productModel product;
   @override
   Widget build(BuildContext context) {
@@ -26,15 +26,15 @@ class listItem extends StatelessWidget {
       "assets/icons/download.png",
       "assets/icons/download.png",
     ];
-    // List<productModel> filteredProducts = [];
-    // if (selectedCategory.isNotEmpty) {
-    //   filteredProducts = products
-    //       .where((product) => product.category == selectedCategory)
-    //       .toList();
-    // } else {
-    //   filteredProducts = products;
-    // }
-    // selectedCategory = '';
+    List<productModel> filteredProducts = [];
+    if (selectedCategory.isNotEmpty) {
+      filteredProducts = products
+          .where((product) => product.category == selectedCategory)
+          .toList();
+    } else {
+      filteredProducts = products;
+    }
+    selectedCategory = '';
     return FutureBuilder<List<productModel>>(
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
@@ -42,7 +42,7 @@ class listItem extends StatelessWidget {
           products = snapshot.data!;
           return ListView.builder(
             scrollDirection: Axis.vertical,
-            itemCount: products.length,
+            itemCount: filteredProducts.length,
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
