@@ -9,7 +9,8 @@ import 'list_component/add_to_my_favorit.dart';
 import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
-  listItem(void print, {
+  listItem(
+    void print, {
     required this.selectedCategory,
     required this.products,
     super.key,
@@ -28,14 +29,14 @@ class listItem extends StatelessWidget {
       "assets/icons/download.png",
     ];
     List<productModel> filteredProducts = [];
-    // if (selectedCategory.isNotEmpty) {
-    //   filteredProducts = products
-    //       .where((product) => product.category == selectedCategory)
-    //       .toList();
-    // } else {
-    //   filteredProducts = products;
-    // }
-    
+    if (selectedCategory.isNotEmpty) {
+      filteredProducts = products
+          .where((product) => product.category == selectedCategory)
+          .toList();
+    } else {
+      filteredProducts = products;
+    }
+    print('selected:$selectedCategory');
     return FutureBuilder<List<productModel>>(
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {

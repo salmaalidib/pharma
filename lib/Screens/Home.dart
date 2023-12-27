@@ -56,7 +56,7 @@ class _HomeState extends State<Home> {
       },
     );
   }
-String selectedCategory = '';
+
   @override
   Widget build(BuildContext context) {
     var iconsList = [
