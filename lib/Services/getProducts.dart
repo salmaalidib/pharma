@@ -17,9 +17,9 @@ class AllProductsService {
         print('Data length: ${data.length}');
 
         productsList.add(productModel.fromJson(data[i]));
-        print('object');
+       
       }
-      print('salmaa');
+
       print(productsList.first);
       return productsList;
     } catch (e) {
