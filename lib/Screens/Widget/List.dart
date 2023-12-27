@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:pharma/Models/productModel.dart';
+import 'package:pharma/Services/categoriesService.dart';
 import 'package:pharma/Services/getProducts.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'list_component/add_to_cart_button.dart';
@@ -27,13 +28,13 @@ class listItem extends StatelessWidget {
       "assets/icons/download.png",
     ];
     List<productModel> filteredProducts = [];
-    if (selectedCategory.isNotEmpty) {
-      filteredProducts = products
-          .where((product) => product.category == selectedCategory)
-          .toList();
-    } else {
-      filteredProducts = products;
-    }
+    // if (selectedCategory.isNotEmpty) {
+    //   filteredProducts = products
+    //       .where((product) => product.category == selectedCategory)
+    //       .toList();
+    // } else {
+    //   filteredProducts = products;
+    // }
     selectedCategory = '';
     return FutureBuilder<List<productModel>>(
       future: AllProductsService().getProducts(),

@@ -60,132 +60,135 @@ class _HomeState extends State<Home> {
       'Topical preparation',
       'Injections',
     ];
-    
+
     List<productModel> filteredProducts = [];
     String selectedCategory = '';
     return Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'MedShop',
-            style: TextStyle(color: Colors.white),
+      appBar: AppBar(
+        title: const Text(
+          'MedShop',
+          style: TextStyle(color: Colors.white),
+        ),
+        actions: [
+          IconButton(
+              onPressed: () {},
+              icon: const Icon(CupertinoIcons.cart),
+              color: Color.fromARGB(255, 255, 255, 255)),
+          IconButton(
+              onPressed: () {
+                DatabaseProvider().logOut(context);
+              },
+              icon: const Icon(Icons.exit_to_app,
+                  color: Color.fromARGB(255, 255, 255, 255)))
+        ],
+        backgroundColor: const Color(0xffB1568A),
+      ),
+      body: SingleChildScrollView(
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: TextField(
+              onChanged: (value) {
+                search(value);
+              },
+              // onSubmitted: (data) async {
+              //   Navigator.pop(context);
+              // },
+              decoration: InputDecoration(
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                label: const Text('search'),
+                suffixIcon: GestureDetector(
+                    onTap: () async {
+                      Navigator.pop(context);
+                    },
+                    child: const Icon(Icons.search)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                hintText: 'Enter a (medicine/catogary)',
+              ),
+            ),
           ),
-          actions: [
-            IconButton(
-                onPressed: () {},
-                icon: const Icon(CupertinoIcons.cart),
-                color: Color.fromARGB(255, 255, 255, 255)),
-            IconButton(
-                onPressed: () {
-                  DatabaseProvider().logOut(context);
-                },
-                icon: const Icon(Icons.exit_to_app,
-                    color: Color.fromARGB(255, 255, 255, 255)))
-          ],
-          backgroundColor: const Color(0xffB1568A),
-        ),
-        body: SingleChildScrollView(
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: TextField(
-                onChanged: (value) {
-                  search(value);
-                },
-                // onSubmitted: (data) async {
-                //   Navigator.pop(context);
-                // },
-                decoration: InputDecoration(
-                  contentPadding:
-                      const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
-                  label: const Text('search'),
-                  suffixIcon: GestureDetector(
-                      onTap: () async {
-                        Navigator.pop(context);
-                      },
-                      child: const Icon(Icons.search)),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(30),
+          Container(
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.only(
+              left: 20,
+            ),
+            child: const Text(
+              'Categories',
+              style: TextStyle(
+                  color: Color.fromARGB(255, 44, 4, 28),
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700),
+            ),
+          ),
+          const SizedBox(
+            height: 8,
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Padding(
+              padding: EdgeInsets.only(
+                left: 10,
+              ),
+              child: Row(
+                children: [
+                  Salma(
+                    text: textLisr[0],
+                    image: iconsList[0],
+                    onTap: () {
+                      setState(() {
+                        selectedCategory = textLisr[0];
+                        print('$selectedCategory');
+                      });
+                    },
                   ),
-                  hintText: 'Enter a (medicine/catogary)',
-                ),
+                  Salma(
+                    text: textLisr[1],
+                    image: iconsList[1],
+                    onTap: () {
+                      setState(() {
+                        selectedCategory = textLisr[1];
+                          print('$selectedCategory');
+                      });
+                    },
+                  ),
+                  Salma(
+                    text: textLisr[2],
+                    image: iconsList[2],
+                    onTap: () {
+                      setState(() {
+                        selectedCategory = textLisr[2];
+                          print('$selectedCategory');
+                      });
+                    },
+                  ),
+                  Salma(
+                    text: textLisr[3],
+                    image: iconsList[3],
+                    onTap: () {
+                      setState(() {
+                        selectedCategory = textLisr[3];
+                          print('$selectedCategory');
+                      });
+                    },
+                  )
+                ],
               ),
             ),
-            Container(
-              alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.only(
-                left: 20,
-              ),
-              child: const Text(
-                'Categories',
-                style: TextStyle(
-                    color: Color.fromARGB(255, 44, 4, 28),
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700),
-              ),
-            ),
-            const SizedBox(
-              height: 8,
-            ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: 10,
-                ),
-                child: Row(
-                  children: [
-                    Salma(
-                      text: textLisr[0],
-                      image: iconsList[0],
-                      onTap: () {
-                        setState(() {
-                          selectedCategory = textLisr[0];
-                        });
-                      },
-                    ),
-                    Salma(
-                      text: textLisr[1],
-                      image: iconsList[1],
-                      onTap: () {
-                        setState(() {
-                          selectedCategory = textLisr[1];
-                        });
-                      },
-                    ),
-                    Salma(
-                      text: textLisr[2],
-                      image: iconsList[2],
-                      onTap: () {
-                        setState(() {
-                          selectedCategory = textLisr[2];
-                        });
-                      },
-                    ),
-                    Salma(
-                      text: textLisr[3],
-                      image: iconsList[3],
-                      onTap: () {
-                        setState(() {
-                          selectedCategory = textLisr[3];
-                        });
-                      },
-                    )
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 35,
-            ),
-            // listItem(items: filteredItems.isEmpty ? items : filteredItems),
+          ),
+          SizedBox(
+            height: 35,
+          ),
+          // listItem(items: filteredItems.isEmpty ? items : filteredItems),
 
-            listItem(
-              products: products,
-              selectedCategory: selectedCategory,
-            ),
-             
-          ]),
-        ),
-      );
+          listItem(
+            products: products,
+            selectedCategory: selectedCategory,
+          ),
+        ]),
+      ),
+    );
   }
 }
