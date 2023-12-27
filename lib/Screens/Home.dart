@@ -20,6 +20,8 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+    List<productModel> filteredProducts = [];
+    String selectedCategory = '';
   List<String> items = [
     "Panadol",
     "Vitacap",
@@ -30,6 +32,15 @@ class _HomeState extends State<Home> {
   List<productModel> products = [];
   List<String> filteredItems = [];
   String _query = '';
+
+
+  void switchCategory(String category){
+  setState(() {
+  selectedCategory=category;  
+  }); 
+  
+  }
+  
   void search(String query) {
     setState(
       () {
@@ -61,8 +72,7 @@ class _HomeState extends State<Home> {
       'Injections',
     ];
 
-    List<productModel> filteredProducts = [];
-    String selectedCategory = '';
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -138,40 +148,28 @@ class _HomeState extends State<Home> {
                     text: textLisr[0],
                     image: iconsList[0],
                     onTap: () {
-                      setState(() {
-                        selectedCategory = textLisr[0];
-                        print('$selectedCategory');
-                      });
+                      switchCategory(textLisr[0]);
                     },
                   ),
                   Salma(
                     text: textLisr[1],
                     image: iconsList[1],
                     onTap: () {
-                      setState(() {
-                        selectedCategory = textLisr[1];
-                          print('$selectedCategory');
-                      });
+                      switchCategory(textLisr[1]);
                     },
                   ),
                   Salma(
                     text: textLisr[2],
                     image: iconsList[2],
                     onTap: () {
-                      setState(() {
-                        selectedCategory = textLisr[2];
-                          print('$selectedCategory');
-                      });
+                    switchCategory(textLisr[2]);
                     },
                   ),
                   Salma(
                     text: textLisr[3],
                     image: iconsList[3],
                     onTap: () {
-                      setState(() {
-                        selectedCategory = textLisr[3];
-                          print('$selectedCategory');
-                      });
+                  switchCategory(textLisr[3]);
                     },
                   )
                 ],
@@ -182,7 +180,7 @@ class _HomeState extends State<Home> {
             height: 35,
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
-
+           
           listItem(
             products: products,
             selectedCategory: selectedCategory,
