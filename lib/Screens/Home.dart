@@ -19,6 +19,10 @@ class Home extends StatefulWidget {
   State<Home> createState() => _HomeState();
 }
 
+
+List<productModel> products = [];
+String selectedCategory = '';
+
 class _HomeState extends State<Home> {
   List<String> items = [
     "Panadol",
@@ -30,6 +34,16 @@ class _HomeState extends State<Home> {
   List<productModel> products = [];
   List<String> filteredItems = [];
   String _query = '';
+   void _loadProductsByCategory(String category) async {
+    CategoriesService categoriesService = CategoriesService();
+    List<productModel> categoryProducts =
+        await categoriesService.getCategories(categoryName: category);
+    setState(() {
+      selectedCategory = category;
+      products = categoryProducts;
+      
+    });
+  }
   void search(String query) {
     setState(
       () {
@@ -60,6 +74,9 @@ class _HomeState extends State<Home> {
       'Topical preparation',
       'Injections',
     ];
+
+    List<productModel> filteredProducts = [];
+    String selectedCategory = '';
 
     return Scaffold(
       appBar: AppBar(
@@ -132,27 +149,33 @@ class _HomeState extends State<Home> {
               ),
               child: Row(
                 children: [
-                 Salma(
+                  Salma(
                     text: textLisr[0],
                     image: iconsList[0],
                     onTap: () {
-                       Navigator.push(context,
-                      MaterialPageRoute(builder: (BuildContext context) {
-                    return ItemScreen();
-                  }));
+                      _loadProductsByCategory(textLisr[0]);
                     },
                   ),
                   Salma(
                     text: textLisr[1],
                     image: iconsList[1],
+                    onTap: () {
+                      _loadProductsByCategory(textLisr[1]);
+                    },
                   ),
                   Salma(
                     text: textLisr[2],
                     image: iconsList[2],
+                    onTap: () {
+                      _loadProductsByCategory(textLisr[2]);
+                    },
                   ),
                   Salma(
                     text: textLisr[3],
                     image: iconsList[3],
+                    onTap: () {
+                      _loadProductsByCategory(textLisr[3]);
+                    },
                   )
                 ],
               ),
@@ -163,9 +186,23 @@ class _HomeState extends State<Home> {
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
 
-          listItem(products: products),
+          listItem(
+            products: products,
+
+          ),
         ]),
       ),
     );
   }
+
+  // void _loadProductsByCategory(String category) async {
+  //   CategoriesService categoriesService = CategoriesService();
+  //   List<productModel> categoryProducts =
+  //       await categoriesService.getCategories(categoryName: category);
+  //   setState(() {
+  //     selectedCategory = category;
+  //     products = categoryProducts;
+      
+  //   });
+  // }
 }

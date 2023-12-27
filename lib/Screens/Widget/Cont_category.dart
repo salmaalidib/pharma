@@ -17,9 +17,9 @@ class Salma extends StatelessWidget {
         InkWell(
           highlightColor: primary,
           splashColor: primary,
-          onTap: () {
-            onTap;
-          },
+          onTap: 
+            onTap,
+          
           child: Container(
             height: 80,
             width: 100,
