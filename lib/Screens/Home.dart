@@ -56,7 +56,7 @@ class _HomeState extends State<Home> {
     ];
     var textLisr = [
       'Tablets & Capsules',
-      'liquids',
+      'Liquids',
       'Topical preparation',
       'Injections',
     ];
@@ -184,7 +184,8 @@ class _HomeState extends State<Home> {
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
 
           listItem(
-            products: products,
+            print('select:$selectedCategory'),
+            products: filteredProducts,
             selectedCategory: selectedCategory,
           ),
         ]),

@@ -9,7 +9,7 @@ import 'list_component/add_to_my_favorit.dart';
 import 'list_component/row_text.dart';
 
 class listItem extends StatelessWidget {
-  listItem({
+  listItem(void print, {
     required this.selectedCategory,
     required this.products,
     super.key,
@@ -35,15 +35,16 @@ class listItem extends StatelessWidget {
     // } else {
     //   filteredProducts = products;
     // }
-    selectedCategory = '';
+    print('ahmad');
+    print('$selectedCategory');
     return FutureBuilder<List<productModel>>(
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           products = snapshot.data!;
           if (selectedCategory.isNotEmpty) {
-            filteredProducts = CategoriesService()
-                .getCategories(categoryName: selectedCategory) as List<productModel>;
+            filteredProducts = CategoriesService().getCategories(
+                categoryName: selectedCategory) as List<productModel>;
           } else {
             filteredProducts = products;
           }
