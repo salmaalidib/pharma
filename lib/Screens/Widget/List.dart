@@ -40,8 +40,9 @@ class listItem extends StatelessWidget {
     return FutureBuilder<List<productModel>>(
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
-        if (snapshot.hasData) {
-          filteredProducts = snapshot.data!;
+        if (snapshot.hasData && selectedCategory.isNotEmpty ) {
+          filteredProducts = snapshot.data!.where((product) => product.category == selectedCategory)
+          .toList();
           return ListView.builder(
             scrollDirection: Axis.vertical,
             itemCount: filteredProducts.length,
@@ -215,7 +216,181 @@ class listItem extends StatelessWidget {
               );
             },
           );
-        } else {
+        } else if (snapshot.hasData && selectedCategory.isNotEmpty ) {
+           return ListView.builder(
+            scrollDirection: Axis.vertical,
+            itemCount: filteredProducts.length,
+            physics: NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemBuilder: (BuildContext context, int index) {
+              return GestureDetector(
+                onTap: () {
+                  showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          content: Container(
+                            width: 200,
+                            height: 500,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  child: Stack(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(25.0),
+                                        child: Center(
+                                          child: Image.network(
+                                            "http://10.0.2.2:8000/storage/${filteredProducts[index]!.image}",
+                                            height: 200,
+                                            // images[index]
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+                                      Padding(
+                                        padding:
+                                            EdgeInsets.only(left: 10, top: 10),
+                                        child: InkWell(
+                                            onTap: () {
+                                              Navigator.pop(context);
+                                            },
+                                            child: Icon(Icons.arrow_back)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                rowText(
+                                  '- Commercial name: ',
+                                  filteredProducts[index].commercialName,
+                                ),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                rowText(
+                                  '- Scientific name: ',
+                                  filteredProducts[index].scientificName,
+                                ),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                rowText('- Category: ',
+                                    filteredProducts[index].category),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                rowText('- Company: ',
+                                    filteredProducts[index].company),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                rowText('- Quantity: ',
+                                    "${filteredProducts[index].quantity}"),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                rowText('- Date: ',
+                                    "${filteredProducts[index].date}"),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                rowText('- Price: ',
+                                    "${filteredProducts[index].price}"),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Container(
+                                  height: 50,
+                                  width: 200,
+                                  margin: EdgeInsets.symmetric(
+                                      vertical: 5, horizontal: 10),
+                                  child: SingleChildScrollView(
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        AddToCartButton(onTap: () {}),
+                                        AddToMyFavorit(onTap: () {}),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      });
+                  // Navigator.push(context,
+                  //     MaterialPageRoute(builder: (BuildContext context) {
+                  //   return ItemScreen();
+                  // }));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8, right: 8),
+                  child: Container(
+                    height: 100,
+                    width: 30,
+                    margin: EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(40),
+                      color: Color.fromARGB(255, 253, 251, 251),
+                      boxShadow: [
+                        BoxShadow(
+                          color: primary,
+                          blurRadius: 3,
+                        )
+                      ],
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(1.0),
+                            child: Image.network(
+                              "http://10.0.2.2:8000/storage/${filteredProducts[index].image}",
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(18.0),
+                            child: Column(
+                              children: [
+                                Text(
+                                  filteredProducts[index].commercialName,
+                                  style: TextStyle(
+                                      color: primary,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  "${filteredProducts[index].price}",
+                                ),
+                              ],
+                            ),
+                          ),
+                          Spacer(
+                            flex: 1,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: InkWell(
+                              child: Icon(
+                                Icons.favorite_border,
+                                color: primary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
+        }else{
           return CircularProgressIndicator();
         }
       },
