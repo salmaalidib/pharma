@@ -39,7 +39,7 @@ class listItem extends StatelessWidget {
       future: AllProductsService().getProducts(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          products = snapshot.data!;
+          filteredProducts = snapshot.data!;
           return ListView.builder(
             scrollDirection: Axis.vertical,
             itemCount: filteredProducts.length,
@@ -65,7 +65,7 @@ class listItem extends StatelessWidget {
                                         padding: const EdgeInsets.all(25.0),
                                         child: Center(
                                           child: Image.network(
-                                            "http://10.0.2.2:8000/storage/${snapshot.data![index].image}",
+                                            "http://10.0.2.2:8000/storage/${filteredProducts[index]!.image}",
                                             height: 200,
                                             // images[index]
                                           ),
@@ -88,40 +88,40 @@ class listItem extends StatelessWidget {
                                 ),
                                 rowText(
                                   '- Commercial name: ',
-                                  snapshot.data![index].commercialName,
+                                  filteredProducts[index].commercialName,
                                 ),
                                 SizedBox(
                                   height: 5,
                                 ),
                                 rowText(
                                   '- Scientific name: ',
-                                  snapshot.data![index].scientificName,
+                                  filteredProducts[index].scientificName,
                                 ),
                                 SizedBox(
                                   height: 5,
                                 ),
                                 rowText('- Category: ',
-                                    snapshot.data![index].category),
+                                    filteredProducts[index].category),
                                 SizedBox(
                                   height: 5,
                                 ),
                                 rowText('- Company: ',
-                                    snapshot.data![index].company),
+                                    filteredProducts[index].company),
                                 SizedBox(
                                   height: 5,
                                 ),
                                 rowText('- Quantity: ',
-                                    "${snapshot.data![index].quantity}"),
+                                    "${filteredProducts[index].quantity}"),
                                 SizedBox(
                                   height: 5,
                                 ),
                                 rowText('- Date: ',
-                                    "${snapshot.data![index].date}"),
+                                    "${filteredProducts[index].date}"),
                                 SizedBox(
                                   height: 5,
                                 ),
                                 rowText('- Price: ',
-                                    "${snapshot.data![index].price}"),
+                                    "${filteredProducts[index].price}"),
                                 SizedBox(
                                   height: 20,
                                 ),
@@ -174,7 +174,7 @@ class listItem extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.all(1.0),
                             child: Image.network(
-                              "http://10.0.2.2:8000/storage/${snapshot.data![index].image}",
+                              "http://10.0.2.2:8000/storage/${filteredProducts[index].image}",
                             ),
                           ),
                           Padding(
@@ -182,13 +182,13 @@ class listItem extends StatelessWidget {
                             child: Column(
                               children: [
                                 Text(
-                                  snapshot.data![index].commercialName,
+                                  filteredProducts[index].commercialName,
                                   style: TextStyle(
                                       color: primary,
                                       fontWeight: FontWeight.w700),
                                 ),
                                 Text(
-                                  "${snapshot.data![index].price}",
+                                  "${filteredProducts[index].price}",
                                 ),
                               ],
                             ),
