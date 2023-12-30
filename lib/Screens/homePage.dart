@@ -17,7 +17,7 @@ class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
   static List<Widget> _Widgetoption = <Widget>[
     Home(),
-    Cart(),
+    MyCart(),
     Container(),
     Container(),
     Container(),

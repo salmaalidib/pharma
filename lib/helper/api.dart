@@ -1,15 +1,21 @@
 import 'dart:convert';
 
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
+import 'package:provider/provider.dart';
 
 class Api {
-  Future<dynamic> get({required String url}) async {
+  Future<dynamic> get({required String url, }) async {
+    Map<String, String> headers = {};
+     
+    
     http.Response response = await http.get(Uri.parse(url));
     print(response.statusCode);
     if (response.statusCode == 200 || response.statusCode == 201) {
       print(response.body);
-      var jsonRespons=jsonDecode(response.body);
+      var jsonRespons = jsonDecode(response.body);
       return jsonRespons[0];
     } else {
       throw Exception(
@@ -24,7 +30,7 @@ class Api {
     Map<String, String> headers = {};
 
     if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
+      headers.addAll({ 'Content-Type': 'application/json','Authorization': 'Bearer $token'});
     }
     http.Response response =
         await http.post(Uri.parse(url), body: body, headers: headers);

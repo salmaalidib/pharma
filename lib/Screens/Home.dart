@@ -1,4 +1,7 @@
+// ignore_for_file: unnecessary_null_comparison
+
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:pharma/Components/ItemScreen.dart';
 import 'package:pharma/Models/productModel.dart';
 import 'package:pharma/Screens/Widget/Cont_category.dart';
@@ -13,7 +16,7 @@ import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 
 class Home extends StatefulWidget {
-  const Home({super.key});
+   Home({super.key});
 
   @override
   State<Home> createState() => _HomeState();
@@ -176,11 +179,31 @@ class _HomeState extends State<Home> {
               ),
             ),
           ),
+
           SizedBox(
-            height: 35,
+            height: 25,
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
-           
+            Container(
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.only(
+              left: 20,
+            ),
+            child:  Text(
+              /*
+              status == false ? text! : 'Please Wait..',
+              */ 
+              selectedCategory != null ? '$selectedCategory ' :'All Medecins:' ,
+              style: TextStyle(
+                  color: Color.fromARGB(255, 44, 4, 28),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700),
+            ),
+          ),
+          
+          SizedBox(
+            height: 15,
+          ),
           listItem(
             print('select:$selectedCategory'),
             products: filteredProducts,

@@ -53,5 +53,6 @@ class StartState extends State<SplashScreen> {
             image: AssetImage('assets/splash.jpg'), fit: BoxFit.cover),
       ),
     ));
+    
   }
 }
