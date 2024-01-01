@@ -12,6 +12,7 @@ class Api {
      
     
     http.Response response = await http.get(Uri.parse(url));
+    
     print(response.statusCode);
     if (response.statusCode == 200 || response.statusCode == 201) {
       print(response.body);
@@ -30,7 +31,7 @@ class Api {
     Map<String, String> headers = {};
 
     if (token != null) {
-      headers.addAll({ 'Content-Type': 'application/json','Authorization': 'Bearer $token'});
+      headers.addAll({ 'Content-Type': 'application/json','Authorization': 'Bearer $token',"Connection": "Keep-Alive",});
     }
     http.Response response =
         await http.post(Uri.parse(url), body: body, headers: headers);

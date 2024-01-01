@@ -12,7 +12,8 @@ class GetCartService {
       Uri.parse('$baseUrl/cart'),
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token'
+        'Authorization': 'Bearer $token',
+        "Connection": "Keep-Alive",
       },
     );
 
