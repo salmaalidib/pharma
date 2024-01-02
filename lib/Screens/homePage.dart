@@ -4,6 +4,7 @@ import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 import 'package:pharma/Screens/Cart.dart';
+import 'package:pharma/Screens/Orders.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Screens/Home.dart';
 class HomePage extends StatefulWidget {
@@ -19,7 +20,7 @@ class _HomePageState extends State<HomePage> {
     Home(),
     MyCart(),
     Container(),
-    Container(),
+   OrderScreen(),
     Container(),
   ];
   @override
