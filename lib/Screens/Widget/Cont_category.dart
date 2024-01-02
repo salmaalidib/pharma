@@ -5,11 +5,11 @@ import 'package:pharma/Services/getProducts.dart';
 import 'package:pharma/Styles/Colors.dart';
 
 class Salma extends StatelessWidget {
-  Salma({this.text, this.image, this.onTap});
+  Salma({this.text, this.image, this.onTap, this.onDoubleTap});
   String? text;
   String? image;
   VoidCallback? onTap;
-
+  VoidCallback? onDoubleTap;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -19,7 +19,7 @@ class Salma extends StatelessWidget {
           splashColor: primary,
           onTap: 
             onTap,
-          
+          onDoubleTap: onDoubleTap,
           child: Container(
             height: 80,
             width: 100,

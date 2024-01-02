@@ -16,48 +16,54 @@ import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 
 class Home extends StatefulWidget {
-   Home({super.key});
+  Home({super.key});
 
   @override
   State<Home> createState() => _HomeState();
 }
 
 class _HomeState extends State<Home> {
-    List<productModel> filteredProducts = [];
-    String selectedCategory = '';
-  List<String> items = [
-    "Panadol",
-    "Vitacap",
-    "Chela_fer",
-    "Vitamen A",
-    "B 12",
-  ];
+  List<productModel> filteredProducts = [];
+  String selectedCategory = '';
+
   List<productModel> products = [];
   List<String> filteredItems = [];
   String _query = '';
 
-
-  void switchCategory(String category){
-  setState(() {
-  selectedCategory=category;  
-  }); 
-  
+  @override
+  void initState() {
+    super.initState();
+    getAllProducts();
   }
-  
-  void search(String query) {
-    setState(
-      () {
-        _query = query;
 
-        filteredItems = items
-            .where(
-              (item) => item.toLowerCase().contains(
-                    query.toLowerCase(),
-                  ),
-            )
-            .toList();
-      },
-    );
+  Future<void> getAllProducts() async {
+    List<productModel> allProducts = await AllProductsService().getProducts();
+    setState(() {
+      products = allProducts;
+      filteredProducts = allProducts;
+    });
+  }
+
+  void switchCategory(String category) {
+    setState(() {
+      selectedCategory = category;
+    });
+  }
+
+  void search(String query) {
+    setState(() {
+      _query = query;
+
+      filteredProducts = products
+          .where((product) =>
+              product.commercialName
+                  .toLowerCase()
+                  .contains(query.toLowerCase()) ||
+              product.scientificName
+                  .toLowerCase()
+                  .contains(query.toLowerCase()))
+          .toList();
+    });
   }
 
   @override
@@ -65,7 +71,7 @@ class _HomeState extends State<Home> {
     var iconsList = [
       'assets/icons/Tablets&Capsules.png',
       'assets/icons/Liquids.png',
-      'assets/icons/Topical_preparation.png',
+      'assets/icons/aa-04.png',
       'assets/icons/Injections.png',
     ];
     var textLisr = [
@@ -74,7 +80,6 @@ class _HomeState extends State<Home> {
       'Topical preparation',
       'Injections',
     ];
-
 
     return Scaffold(
       appBar: AppBar(
@@ -153,6 +158,10 @@ class _HomeState extends State<Home> {
                     onTap: () {
                       switchCategory(textLisr[0]);
                     },
+                    onDoubleTap: () {
+                      switchCategory(
+                          ''); 
+                    },
                   ),
                   Salma(
                     text: textLisr[1],
@@ -160,19 +169,31 @@ class _HomeState extends State<Home> {
                     onTap: () {
                       switchCategory(textLisr[1]);
                     },
+                    onDoubleTap: () {
+                      switchCategory(
+                          ''); 
+                    },
                   ),
                   Salma(
                     text: textLisr[2],
                     image: iconsList[2],
                     onTap: () {
-                    switchCategory(textLisr[2]);
+                      switchCategory(textLisr[2]);
+                    },
+                    onDoubleTap: () {
+                      switchCategory(
+                          ''); 
                     },
                   ),
                   Salma(
                     text: textLisr[3],
                     image: iconsList[3],
                     onTap: () {
-                  switchCategory(textLisr[3]);
+                      switchCategory(textLisr[3]);
+                    },
+                    onDoubleTap: () {
+                      switchCategory(
+                          ''); 
                     },
                   )
                 ],
@@ -184,28 +205,26 @@ class _HomeState extends State<Home> {
             height: 25,
           ),
           // listItem(items: filteredItems.isEmpty ? items : filteredItems),
-            Container(
+          Container(
             alignment: Alignment.centerLeft,
             padding: const EdgeInsets.only(
               left: 20,
             ),
-            child:  Text(
-              /*
-              status == false ? text! : 'Please Wait..',
-              */ 
-              selectedCategory != null ? '$selectedCategory ' :'All Medecins:' ,
+            child: Text(
+             
+              selectedCategory != null ? '$selectedCategory ' : 'All Medecins:',
               style: TextStyle(
                   color: Color.fromARGB(255, 44, 4, 28),
                   fontSize: 20,
                   fontWeight: FontWeight.w700),
             ),
           ),
-          
+
           SizedBox(
             height: 15,
           ),
           listItem(
-            print('select:$selectedCategory'),
+          
             products: filteredProducts,
             selectedCategory: selectedCategory,
           ),

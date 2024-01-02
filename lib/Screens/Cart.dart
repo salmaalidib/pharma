@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pharma/Constants/Url.dart';
@@ -58,7 +59,7 @@ class _MyCartState extends State<MyCart> {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 8, bottom: 8),
                   child: Text(
-                    'My Cart',
+                    'YOUR CART',
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
@@ -96,8 +97,13 @@ class _MyCartState extends State<MyCart> {
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(20.0),
-                            child: Image.network(
-                              "http://10.0.2.2:8000/storage/${cartProducts[i].imagePath}",
+                            child: CachedNetworkImage(
+                              imageUrl:
+                                  "http://10.0.2.2:8000/storage/${cartProducts[i].imagePath}",
+                              placeholder: (context, url) =>
+                                  CircularProgressIndicator(),
+                              errorWidget: (context, url, error) =>
+                                  Icon(Icons.error),
                             ),
                           ),
                         ),
@@ -209,6 +215,7 @@ class _MyCartState extends State<MyCart> {
               onPressed: () {
                 _placeOrder();
               },
+              
               child: Text('Order Now'),
             ),
           ],
@@ -350,15 +357,11 @@ class _MyCartState extends State<MyCart> {
   }
 
   Future<void> _clearCart() async {
-
-     
-      setState(() {
-        cartProducts = [];
-        quantities = {};
-        total = 0;
-      });
-
-    
+    setState(() {
+      cartProducts = [];
+      quantities = {};
+      total = 0;
+    });
   }
 
   Future<void> _placeOrder() async {
