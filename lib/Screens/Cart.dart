@@ -215,7 +215,6 @@ class _MyCartState extends State<MyCart> {
               onPressed: () {
                 _placeOrder();
               },
-              
               child: Text('Order Now'),
             ),
           ],
@@ -386,7 +385,7 @@ class _MyCartState extends State<MyCart> {
       // Handle the error, show a snackbar, etc.
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         backgroundColor: Colors.red,
-        content: Text('Failed to place order. Please try again.'),
+        content: Text('We dont have enough quantities '),
       ));
     }
   }

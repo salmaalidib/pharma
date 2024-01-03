@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:pharma/Constants/Url.dart';
 import 'package:pharma/Models/orderMod.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
+import 'package:pharma/Screens/Widget/details.dart';
 import 'package:pharma/Services/deletfavSer.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:http/http.dart' as http;
@@ -17,8 +18,6 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreen extends State<OrderScreen> {
-  
-
   List<Order> orders = [];
   Map<int, String> totalPrices = {};
   late String userToken;
@@ -34,6 +33,24 @@ class _OrderScreen extends State<OrderScreen> {
     super.initState();
     // Call the function to fetch orders when the widget is created
     fetchOrders();
+    OrderStatusStream.statusStream.listen((status) {
+      // Handle status change here
+      print('Received status update: $status');
+      // You can update the UI accordingly
+      fetchOrders(); // For example, refresh the orders
+    });
+  }
+  String getImagePath(String status) {
+    switch (status) {
+      case 'ordered':
+        return 'assets/icons/order-02.png';
+      case 'sending':
+        return 'assets/icons/order-01.png';
+      case 'received':
+        return 'assets/icons/order-03.png';
+      default:
+        return 'assets/logoo.jpg'; // Default image path if status is unknown
+    }
   }
 
   Future<void> fetchOrders() async {
@@ -133,51 +150,73 @@ class _OrderScreen extends State<OrderScreen> {
               children: [
                 if (orders?.isNotEmpty == true)
                   for (int i = 0; i < orders!.length; i++)
-                    Container(
-                      height: 100,
-                      constraints: BoxConstraints(
-                        maxWidth: MediaQuery.of(context).size.width,
-                      ),
-                      margin: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(40),
-                        color: Color.fromARGB(255, 253, 251, 251),
-                        boxShadow: [
-                          BoxShadow(
-                            color: primary,
-                            blurRadius: 3,
-                          )
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(100)),
-                            child: Padding(
-                              padding: const EdgeInsets.all(20.0),
-                              child: Image.asset(iconsList[i]),
-                            ),
+                    InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                OrderDetailsScreen(order: orders[i]),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 30.0),
-                            child: Column(
-                              children: [
-                                Text(
-                                  '${orders[i].id}',
-                                  style: TextStyle(
-                                      color: primary,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                SizedBox(
-                                  height: 5,
-                                ),
-                                Text('Status: ${orders[i].status}'),
-                              ],
+                        );
+                      },
+                      child: Container(
+                        height: 100,
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.of(context).size.width,
+                        ),
+                        margin: EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(40),
+                          color: Color.fromARGB(255, 253, 251, 251),
+                          boxShadow: [
+                            BoxShadow(
+                              color: primary,
+                              blurRadius: 3,
+                            )
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(100)),
+                              child: Padding(
+                                padding: const EdgeInsets.all(20.0),
+                                child: Image.asset(  getImagePath(orders[i].status),)
+                              ),
                             ),
-                          ),
-                       
-                        ],
+                            Padding(
+                              padding: const EdgeInsets.only(top: 30.0),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    '${orders[i].id}',
+                                    style: TextStyle(
+                                        color: primary,
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                  SizedBox(
+                                    height: 5,
+                                  ),
+                                  StreamBuilder<String>(
+                                    stream: OrderStatusStream.statusStream,
+                                    builder: (context, snapshot) {
+                                      // Check if snapshot has data and matches the order id
+                                      if (snapshot.hasData &&
+                                          orders[i].id == snapshot.data) {
+                                        return Text('Status: ${snapshot.data}');
+                                      } else {
+                                        return Text(
+                                            'Status: ${orders[i].status}');
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     )
                 else
@@ -190,7 +229,6 @@ class _OrderScreen extends State<OrderScreen> {
     );
   }
 }
-
 
 class OrderStatusStream {
   static final _statusController = StreamController<String>.broadcast();

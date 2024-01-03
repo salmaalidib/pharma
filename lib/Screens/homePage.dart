@@ -8,6 +8,7 @@ import 'package:pharma/Screens/Favorite.dart';
 import 'package:pharma/Screens/Orders.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Screens/Home.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -20,8 +21,8 @@ class _HomePageState extends State<HomePage> {
   static List<Widget> _Widgetoption = <Widget>[
     Home(),
     MyCart(),
-   Favorite(),
-   OrderScreen(),
+    Favorite(),
+    OrderScreen(),
     Container(),
   ];
   @override
@@ -42,13 +43,12 @@ class _HomePageState extends State<HomePage> {
           child: GNav(
             rippleColor: Colors.grey[300]!,
             hoverColor: Colors.grey[100]!,
-            gap :8,
+            gap: 8,
             activeColor: Colors.white,
             iconSize: 24,
-            padding: EdgeInsets.symmetric(horizontal: 20,vertical: 12),
-            duration: Duration(milliseconds:400 ),
-            tabBackgroundColor:primary ,
-            
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            duration: Duration(milliseconds: 400),
+            tabBackgroundColor: primary,
             tabs: [
               GButton(
                 icon: LineIcons.home,
@@ -63,8 +63,8 @@ class _HomePageState extends State<HomePage> {
                 text: 'Favorite',
               ),
               GButton(
-                icon: LineIcons.user,
-                text: 'profile',
+                icon: LineIcons.history,
+                text: 'Orders',
               ),
             ],
             selectedIndex: _selectedIndex,
