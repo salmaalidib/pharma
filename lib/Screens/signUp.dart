@@ -72,40 +72,45 @@ class _MyRegisterState extends State<MyRegister> {
                         children: [
                           textField(
                             text: 'First Name',
-                            B: false,
-                          contoller: _firstName,
+                            isObscure: false,
+                            controller: _firstName,
+                            icon: Icons.verified_user,
                           ),
                           SizedBox(
                             height: 10,
                           ),
                           textField(
                             text: 'Last Name',
-                            B: false,
-                            contoller: _lastName,
+                            isObscure: false,
+                            controller: _lastName,
+                            icon: Icons.verified_user,
                           ),
                           SizedBox(
                             height: 10,
                           ),
+                        
                           textField(
                             text: 'Email',
-                            B: false,
-                            contoller: _email,
+                            isObscure: false,
+                            controller: _email,
+                            icon: Icons.email, // Specify the email icon
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),  textField(
+                            text: 'password',
+                            isObscure: true,
+                            controller: _password,
+                            icon: Icons.password,
                           ),
                           SizedBox(
                             height: 10,
                           ),
-                          textField(
-                            text: 'Password',
-                            B: true,
-                            contoller: _password,
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          textField(
-                            text: 'Pharmacy location',
-                            B: false,
-                            contoller: _location,
+                            textField(
+                            text: 'Pharmacy Location',
+                            isObscure: false,
+                            controller: _location,
+                            icon: Icons.location_city, // Specify the email icon
                           ),
                           SizedBox(
                             height: 30,
@@ -141,7 +146,6 @@ class _MyRegisterState extends State<MyRegister> {
                               },
                               context: context,
                               status: auth.isLoading,
-                              
                             );
                           }),
                           SizedBox(

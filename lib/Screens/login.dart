@@ -6,7 +6,6 @@ import 'package:pharma/Components/button.dart';
 import 'package:pharma/Utils/snack_message.dart';
 import 'package:provider/provider.dart';
 
-
 class MyLogin extends StatefulWidget {
   const MyLogin({Key? key}) : super(key: key);
 
@@ -48,38 +47,44 @@ class _MyLoginState extends State<MyLogin> {
                       child: Column(
                         children: [
                           textField(
-                           text: 'Email' ,B: false, contoller: _email)
-                                           ,
-                                           SizedBox(
+                            text: 'Email',
+                            isObscure: false,
+                            controller: _email,
+                            icon: Icons.email,
+                          ),
+                          SizedBox(
                             height: 30,
-                         ),
-                                                     textField(
-                           text: 'Password' ,B: true, contoller: _password)
-                        //   TextField(
-                        //     style:
-                        //         TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-                        //     decoration: InputDecoration(
-                               
-                        //         hintText: "Email",
-                        //         border: OutlineInputBorder(
-                        //           borderRadius: BorderRadius.circular(30),
-                        //         )),
-                        //   ),
-                        //   SizedBox(
-                        //     height: 30,
-                        //   ),
-                        //  TextField(
-                        //     style:
-                        //         TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-                        //     decoration: InputDecoration(
-                               
-                             
-                        //         hintText: "Password",
-                        //         border: OutlineInputBorder(
-                        //           borderRadius: BorderRadius.circular(30),
-                        //         )),
-                        //   ),
-                          ,SizedBox(
+                          ),
+                          textField(
+                            text: 'Email',
+                            isObscure: true,
+                            controller: _password,
+                            icon: Icons.password, 
+                          ),
+                          //   TextField(
+                          //     style:
+                          //         TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
+                          //     decoration: InputDecoration(
+
+                          //         hintText: "Email",
+                          //         border: OutlineInputBorder(
+                          //           borderRadius: BorderRadius.circular(30),
+                          //         )),
+                          //   ),
+                          //   SizedBox(
+                          //     height: 30,
+                          //   ),
+                          //  TextField(
+                          //     style:
+                          //         TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
+                          //     decoration: InputDecoration(
+
+                          //         hintText: "Password",
+                          //         border: OutlineInputBorder(
+                          //           borderRadius: BorderRadius.circular(30),
+                          //         )),
+                          //   ),
+                          SizedBox(
                             height: 20,
                           ),
                           Consumer<AuthenticationProvider>(
@@ -100,7 +105,7 @@ class _MyLoginState extends State<MyLogin> {
                                       context: context);
                                 } else {
                                   auth.loginUser(
-                                    context :context,
+                                      context: context,
                                       email: _email.text.trim(),
                                       password: _password.text.trim());
                                 }
