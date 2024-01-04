@@ -185,12 +185,6 @@ class _MyCartState extends State<MyCart> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: Color.fromARGB(255, 253, 251, 251),
-                boxShadow: [
-                  BoxShadow(
-                    color: primary,
-                    blurRadius: 3,
-                  )
-                ],
               ),
               child: Row(
                 children: [
@@ -211,10 +205,20 @@ class _MyCartState extends State<MyCart> {
                 ],
               ),
             ),
+            SizedBox(
+              height: 20,
+            ),
             ElevatedButton(
               onPressed: () {
                 _placeOrder();
               },
+              style: ElevatedButton.styleFrom(
+                primary: primary, // Change the button color
+                onPrimary: Colors.white, // Change the text color
+                padding: EdgeInsets.symmetric(
+                    horizontal: 40, vertical: 10), // Change padding
+                textStyle: TextStyle(fontSize: 18), // Change text size
+              ),
               child: Text('Order Now'),
             ),
           ],

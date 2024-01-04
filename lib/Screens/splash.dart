@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
+import 'package:pharma/Screens/Welcom.dart';
 import 'package:pharma/Screens/homePage.dart';
 import 'package:pharma/Utils/routers.dart';
 
@@ -26,14 +27,14 @@ class StartState extends State<SplashScreen> {
   }
 
   startTime() async {
-    var duration = Duration(seconds: 4);
+    var duration = Duration(seconds: 2);
     return new Timer(duration, route);
   }
 
   route() {
     DatabaseProvider().getToken().then((value) {
       if (value == '') {
-        PageNavigator(ctx: context).nextPageOnly(page: const MyLogin());
+        PageNavigator(ctx: context).nextPageOnly(page:  Welcome());
       }
       else{
            PageNavigator(ctx: context).nextPageOnly(page:  HomePage());}

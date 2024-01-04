@@ -31,13 +31,10 @@ class _OrderScreen extends State<OrderScreen> {
   @override
   void initState() {
     super.initState();
-    // Call the function to fetch orders when the widget is created
     fetchOrders();
     OrderStatusStream.statusStream.listen((status) {
-      // Handle status change here
       print('Received status update: $status');
-      // You can update the UI accordingly
-      fetchOrders(); // For example, refresh the orders
+      fetchOrders(); 
     });
   }
   String getImagePath(String status) {
@@ -49,7 +46,7 @@ class _OrderScreen extends State<OrderScreen> {
       case 'received':
         return 'assets/icons/order-03.png';
       default:
-        return 'assets/logoo.jpg'; // Default image path if status is unknown
+        return 'assets/logoo.jpg'; 
     }
   }
 
@@ -85,7 +82,7 @@ class _OrderScreen extends State<OrderScreen> {
             totalPrices = Map.fromIterable(orders,
                 key: (order) => order.id,
                 value: (order) {
-                  // Assuming each order id corresponds to an index in totalPricesList
+                  
                   return totalPricesList[orders.indexOf(order)].toString();
                 });
 

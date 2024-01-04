@@ -76,6 +76,7 @@ flutter:
     - assets/th.jpg
     - assets/cart-01-01.png
     - assets/favorite-01.png
+    - assets/photo_2024-01-03_21-52-11.jpg
     
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

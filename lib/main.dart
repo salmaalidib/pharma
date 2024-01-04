@@ -4,8 +4,10 @@ import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
 
 import 'package:pharma/Screens/Cart.dart';
+import 'package:pharma/Screens/Welcom.dart';
 import 'package:pharma/Screens/login.dart';
-import 'package:pharma/Screens/welcomeScreen.dart';
+import 'package:pharma/Screens/splash.dart';
+
 import 'Screens/homePage.dart';
 import 'package:provider/provider.dart';
 
@@ -25,7 +27,7 @@ class pharma extends StatelessWidget {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: HomePage(),
+        home: SplashScreen(),
         routes: {
           MyCart.routeName: (_) => MyCart(),
         },

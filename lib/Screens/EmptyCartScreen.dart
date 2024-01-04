@@ -8,11 +8,11 @@ class EmptyCartScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/cart-01-01.png',
-                height: MediaQuery.of(context).size.height/2,
-               width: MediaQuery.of(context).size.width/2,
-                
-                ),
+            Image.asset(
+              'assets/cart-01-01.png',
+              height: MediaQuery.of(context).size.height / 2,
+              width: MediaQuery.of(context).size.width,
+            ),
             Text(
               'Your cart is empty.',
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),

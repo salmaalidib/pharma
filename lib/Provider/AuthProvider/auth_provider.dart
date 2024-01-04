@@ -10,6 +10,10 @@ import 'dart:io';
 import 'package:pharma/Utils/routers.dart';
 
 class AuthenticationProvider extends ChangeNotifier {
+   void clear() {
+    _resMessage = "";
+    notifyListeners();
+  }
   //base url
   final requestBaseUrl = UrlApp.baseUrl;
   bool _isLoading = false;
@@ -133,15 +137,8 @@ class AuthenticationProvider extends ChangeNotifier {
 
     void clear() {
       _resMessage = "";
-      //_isLoading= false;
+    
       notifyListeners();
     }
   }
 }
-// //  actions: [
-// //           IconButton(
-// //               onPressed: () {
-// //                 DatabaseProvider().logOut(context);
-// //               },
-// //               icon: const Icon(Icons.exit_to_app))
-// //         ],

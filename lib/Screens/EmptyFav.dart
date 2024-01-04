@@ -8,7 +8,13 @@ class EmptyFav extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/favorite-01.png'),
+            Container(
+              child: Image.asset(
+                'assets/favorite-01.png',
+                height: MediaQuery.of(context).size.height / 2,
+                width: MediaQuery.of(context).size.width,
+              ),
+            ),
             Text(
               'Favorite is Empty',
               style: TextStyle(

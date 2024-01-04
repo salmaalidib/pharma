@@ -36,6 +36,40 @@ class _HomeState extends State<Home> {
     getAllProducts();
   }
 
+  Future<void> _confirmLogout() async {
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.white, // Change the background color
+          title: Text(
+            'Confirm Logout',
+            style: TextStyle(color:Colors.black), // Change title text color
+          ),
+          content: Text(
+            'Are you sure you want to log out?',
+            style: TextStyle(color:const Color.fromARGB(255, 20, 18, 18),fontWeight:FontWeight.bold), // Change content text color
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text('Cancel', style: TextStyle(color:Colors.black)),
+            ),
+            TextButton(
+              onPressed: () {
+                DatabaseProvider().logOut(context);
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text('Logout', style: TextStyle(color:primary)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Future<void> getAllProducts() async {
     List<productModel> allProducts = await AllProductsService().getProducts();
     setState(() {
@@ -89,12 +123,8 @@ class _HomeState extends State<Home> {
         ),
         actions: [
           IconButton(
-              onPressed: () {},
-              icon: const Icon(CupertinoIcons.cart),
-              color: Color.fromARGB(255, 255, 255, 255)),
-          IconButton(
               onPressed: () {
-                DatabaseProvider().logOut(context);
+                _confirmLogout();
               },
               icon: const Icon(Icons.exit_to_app,
                   color: Color.fromARGB(255, 255, 255, 255)))
@@ -159,8 +189,7 @@ class _HomeState extends State<Home> {
                       switchCategory(textLisr[0]);
                     },
                     onDoubleTap: () {
-                      switchCategory(
-                          ''); 
+                      switchCategory('');
                     },
                   ),
                   Salma(
@@ -170,8 +199,7 @@ class _HomeState extends State<Home> {
                       switchCategory(textLisr[1]);
                     },
                     onDoubleTap: () {
-                      switchCategory(
-                          ''); 
+                      switchCategory('');
                     },
                   ),
                   Salma(
@@ -181,8 +209,7 @@ class _HomeState extends State<Home> {
                       switchCategory(textLisr[2]);
                     },
                     onDoubleTap: () {
-                      switchCategory(
-                          ''); 
+                      switchCategory('');
                     },
                   ),
                   Salma(
@@ -192,8 +219,7 @@ class _HomeState extends State<Home> {
                       switchCategory(textLisr[3]);
                     },
                     onDoubleTap: () {
-                      switchCategory(
-                          ''); 
+                      switchCategory('');
                     },
                   )
                 ],
@@ -211,7 +237,6 @@ class _HomeState extends State<Home> {
               left: 20,
             ),
             child: Text(
-             
               selectedCategory != null ? '$selectedCategory ' : 'All Medecins:',
               style: TextStyle(
                   color: Color.fromARGB(255, 44, 4, 28),
@@ -224,7 +249,6 @@ class _HomeState extends State<Home> {
             height: 15,
           ),
           listItem(
-          
             products: filteredProducts,
             selectedCategory: selectedCategory,
           ),

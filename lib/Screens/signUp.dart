@@ -74,7 +74,7 @@ class _MyRegisterState extends State<MyRegister> {
                             text: 'First Name',
                             isObscure: false,
                             controller: _firstName,
-                            icon: Icons.verified_user,
+                            icon: Icons.person_2,
                           ),
                           SizedBox(
                             height: 10,
@@ -83,12 +83,11 @@ class _MyRegisterState extends State<MyRegister> {
                             text: 'Last Name',
                             isObscure: false,
                             controller: _lastName,
-                            icon: Icons.verified_user,
+                            icon: Icons.person_2,
                           ),
                           SizedBox(
                             height: 10,
                           ),
-                        
                           textField(
                             text: 'Email',
                             isObscure: false,
@@ -97,16 +96,17 @@ class _MyRegisterState extends State<MyRegister> {
                           ),
                           SizedBox(
                             height: 10,
-                          ),  textField(
+                          ),
+                          textField(
                             text: 'password',
                             isObscure: true,
                             controller: _password,
-                            icon: Icons.password,
+                            icon: Icons.lock,
                           ),
                           SizedBox(
                             height: 10,
                           ),
-                            textField(
+                          textField(
                             text: 'Pharmacy Location',
                             isObscure: false,
                             controller: _location,
@@ -121,6 +121,7 @@ class _MyRegisterState extends State<MyRegister> {
                               if (auth.resMessage != '') {
                                 showMessage(
                                     message: auth.resMessage, context: context);
+                                auth.clear();
                               }
                             });
                             return customButton(
@@ -134,6 +135,7 @@ class _MyRegisterState extends State<MyRegister> {
                                   showMessage(
                                       message: "All fields are required",
                                       context: context);
+                                  auth.clear();
                                 } else {
                                   auth.registerUser(
                                       email: _email.text.trim(),
@@ -149,7 +151,7 @@ class _MyRegisterState extends State<MyRegister> {
                             );
                           }),
                           SizedBox(
-                            height: 40,
+                            height: 5,
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -175,6 +177,9 @@ class _MyRegisterState extends State<MyRegister> {
                                 style: ButtonStyle(),
                               ),
                             ],
+                          ),
+                          SizedBox(
+                            height: 50,
                           )
                         ],
                       ),
