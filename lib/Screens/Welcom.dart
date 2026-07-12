@@ -3,7 +3,6 @@ import 'package:pharma/Screens/login.dart';
 import 'package:pharma/Screens/signUp.dart';
 import 'package:pharma/Styles/Colors.dart';
 
-
 class Welcome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -68,7 +67,7 @@ class Welcome extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.5),
+              color: Colors.grey.withValues(alpha: 0.5),
               spreadRadius: 2,
               blurRadius: 3,
               offset: Offset(0, 2),

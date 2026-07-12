@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:pharma/Models/productModel.dart';
-import 'package:pharma/Screens/Widget/List.dart';
-import 'package:pharma/Services/getProducts.dart';
 import 'package:pharma/Styles/Colors.dart';
 
 class Salma extends StatelessWidget {
-  Salma({this.text, this.image, this.onTap, this.onDoubleTap});
-  String? text;
-  String? image;
-  VoidCallback? onTap;
-  VoidCallback? onDoubleTap;
+  const Salma({super.key, this.text, this.image, this.onTap, this.onDoubleTap});
+
+  final String? text;
+  final String? image;
+  final VoidCallback? onTap;
+  final VoidCallback? onDoubleTap;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -17,8 +16,7 @@ class Salma extends StatelessWidget {
         InkWell(
           highlightColor: primary,
           splashColor: primary,
-          onTap: 
-            onTap,
+          onTap: onTap,
           onDoubleTap: onDoubleTap,
           child: Container(
             height: 80,

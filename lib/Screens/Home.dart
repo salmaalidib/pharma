@@ -1,17 +1,11 @@
 // ignore_for_file: unnecessary_null_comparison
 
-import 'dart:math';
-import 'package:flutter/foundation.dart';
-import 'package:pharma/Components/ItemScreen.dart';
 import 'package:pharma/Models/productModel.dart';
 import 'package:pharma/Screens/Widget/Cont_category.dart';
-import 'package:pharma/Services/categoriesService.dart';
 import 'package:pharma/Services/getProducts.dart';
 
 import 'Widget/List.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 
@@ -28,7 +22,6 @@ class _HomeState extends State<Home> {
 
   List<productModel> products = [];
   List<String> filteredItems = [];
-  String _query = '';
 
   @override
   void initState() {
@@ -44,25 +37,27 @@ class _HomeState extends State<Home> {
           backgroundColor: Colors.white, // Change the background color
           title: Text(
             'Confirm Logout',
-            style: TextStyle(color:Colors.black), // Change title text color
+            style: TextStyle(color: Colors.black), // Change title text color
           ),
           content: Text(
             'Are you sure you want to log out?',
-            style: TextStyle(color:const Color.fromARGB(255, 20, 18, 18),fontWeight:FontWeight.bold), // Change content text color
+            style: TextStyle(
+                color: const Color.fromARGB(255, 20, 18, 18),
+                fontWeight: FontWeight.bold), // Change content text color
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
               },
-              child: Text('Cancel', style: TextStyle(color:Colors.black)),
+              child: Text('Cancel', style: TextStyle(color: Colors.black)),
             ),
             TextButton(
               onPressed: () {
                 DatabaseProvider().logOut(context);
                 Navigator.of(context).pop(); // Close the dialog
               },
-              child: Text('Logout', style: TextStyle(color:primary)),
+              child: Text('Logout', style: TextStyle(color: primary)),
             ),
           ],
         );
@@ -86,8 +81,6 @@ class _HomeState extends State<Home> {
 
   void search(String query) {
     setState(() {
-      _query = query;
-
       filteredProducts = products
           .where((product) =>
               product.commercialName

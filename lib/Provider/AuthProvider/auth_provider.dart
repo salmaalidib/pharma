@@ -10,10 +10,11 @@ import 'dart:io';
 import 'package:pharma/Utils/routers.dart';
 
 class AuthenticationProvider extends ChangeNotifier {
-   void clear() {
+  void clear() {
     _resMessage = "";
     notifyListeners();
   }
+
   //base url
   final requestBaseUrl = UrlApp.baseUrl;
   bool _isLoading = false;
@@ -57,7 +58,7 @@ class AuthenticationProvider extends ChangeNotifier {
       if (req.statusCode == 200 || req.statusCode == 201) {
         final Map<String, dynamic> res = json.decode(req.body);
         // print(res.body);
-         final token = res['token'];
+        print(res);
         _isLoading = false;
         _resMessage = 'Account created!';
         notifyListeners();
@@ -65,6 +66,7 @@ class AuthenticationProvider extends ChangeNotifier {
         final Map<String, dynamic> res = json.decode(req.body);
         print(res);
         _isLoading = false;
+        _resMessage = 'Please Try Again!';
         notifyListeners();
         PageNavigator(ctx: context).nextPage(page: const MyLogin());
       }
@@ -104,7 +106,6 @@ class AuthenticationProvider extends ChangeNotifier {
         body: jsonEncode(body),
       );
       if (req.statusCode == 200 || req.statusCode == 201) {
-        
         final res = json.decode(req.body);
         print('salma');
         _isLoading = false;
@@ -132,12 +133,6 @@ class AuthenticationProvider extends ChangeNotifier {
     } catch (e) {
       _isLoading = false;
       _resMessage = 'Please try again';
-      notifyListeners();
-    }
-
-    void clear() {
-      _resMessage = "";
-    
       notifyListeners();
     }
   }

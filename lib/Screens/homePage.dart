@@ -1,8 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 import 'package:pharma/Screens/Cart.dart';
 import 'package:pharma/Screens/Favorite.dart';
 import 'package:pharma/Screens/Orders.dart';
@@ -34,7 +32,7 @@ class _HomePageState extends State<HomePage> {
         decoration: BoxDecoration(color: Bej, boxShadow: [
           BoxShadow(
             blurRadius: 20,
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
           )
         ]),
         child: SafeArea(

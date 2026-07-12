@@ -6,8 +6,6 @@ import 'package:pharma/Screens/Welcom.dart';
 import 'package:pharma/Screens/homePage.dart';
 import 'package:pharma/Utils/routers.dart';
 
-import 'login.dart';
-
 void main() {
   runApp(SplashScreen());
 }
@@ -18,6 +16,8 @@ class SplashScreen extends StatefulWidget {
 }
 
 class StartState extends State<SplashScreen> {
+  Timer? _timer;
+
   @override
   void initState() {
     // ignore: todo
@@ -28,17 +28,23 @@ class StartState extends State<SplashScreen> {
 
   startTime() async {
     var duration = Duration(seconds: 2);
-    return new Timer(duration, route);
+    _timer = Timer(duration, route);
   }
 
   route() {
     DatabaseProvider().getToken().then((value) {
       if (value == '') {
-        PageNavigator(ctx: context).nextPageOnly(page:  Welcome());
+        PageNavigator(ctx: context).nextPageOnly(page: Welcome());
+      } else {
+        PageNavigator(ctx: context).nextPageOnly(page: HomePage());
       }
-      else{
-           PageNavigator(ctx: context).nextPageOnly(page:  HomePage());}
     });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -54,6 +60,5 @@ class StartState extends State<SplashScreen> {
             image: AssetImage('assets/splash.jpg'), fit: BoxFit.cover),
       ),
     ));
-    
   }
 }

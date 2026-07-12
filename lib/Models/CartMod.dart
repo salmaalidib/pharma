@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 class CartProduct {
   final int id;
   final String scientificName;
@@ -10,7 +8,7 @@ class CartProduct {
   final String date;
   final int price;
   final String imagePath;
- 
+
   CartProduct({
     required this.id,
     required this.scientificName,
@@ -21,7 +19,6 @@ class CartProduct {
     required this.date,
     required this.price,
     required this.imagePath,
-    
   });
 
   factory CartProduct.fromJson(Map<String, dynamic> json) {
@@ -35,7 +32,6 @@ class CartProduct {
       date: json['date'],
       price: json['price'],
       imagePath: json['image_path'],
-      
     );
   }
 }

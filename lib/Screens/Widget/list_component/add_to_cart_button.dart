@@ -34,7 +34,7 @@ class AddToCartButton extends StatelessWidget {
         }
       },
       style: ElevatedButton.styleFrom(
-        primary: primary,
+        backgroundColor: primary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),

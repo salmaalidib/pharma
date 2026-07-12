@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pharma/Constants/Url.dart';
 import 'package:pharma/Models/orderMod.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 import 'package:pharma/Screens/Widget/details.dart';
-import 'package:pharma/Services/deletfavSer.dart';
 import 'package:pharma/Styles/Colors.dart';
 import 'package:http/http.dart' as http;
 
@@ -34,9 +32,10 @@ class _OrderScreen extends State<OrderScreen> {
     fetchOrders();
     OrderStatusStream.statusStream.listen((status) {
       print('Received status update: $status');
-      fetchOrders(); 
+      fetchOrders();
     });
   }
+
   String getImagePath(String status) {
     switch (status) {
       case 'ordered':
@@ -46,7 +45,7 @@ class _OrderScreen extends State<OrderScreen> {
       case 'received':
         return 'assets/icons/order-03.png';
       default:
-        return 'assets/logoo.jpg'; 
+        return 'assets/logoo.jpg';
     }
   }
 
@@ -82,7 +81,6 @@ class _OrderScreen extends State<OrderScreen> {
             totalPrices = Map.fromIterable(orders,
                 key: (order) => order.id,
                 value: (order) {
-                  
                   return totalPricesList[orders.indexOf(order)].toString();
                 });
 
@@ -145,8 +143,8 @@ class _OrderScreen extends State<OrderScreen> {
             ),
             Column(
               children: [
-                if (orders?.isNotEmpty == true)
-                  for (int i = 0; i < orders!.length; i++)
+                if (orders.isNotEmpty == true)
+                  for (int i = 0; i < orders.length; i++)
                     InkWell(
                       onTap: () {
                         Navigator.push(
@@ -179,9 +177,10 @@ class _OrderScreen extends State<OrderScreen> {
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(100)),
                               child: Padding(
-                                padding: const EdgeInsets.all(20.0),
-                                child: Image.asset(  getImagePath(orders[i].status),)
-                              ),
+                                  padding: const EdgeInsets.all(20.0),
+                                  child: Image.asset(
+                                    getImagePath(orders[i].status),
+                                  )),
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 30.0),

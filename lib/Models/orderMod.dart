@@ -7,7 +7,6 @@ class Order {
   final String createdAt;
   final String updatedAt;
   final List<productModel>? products;
-  
 
   Order({
     required this.id,
@@ -16,16 +15,14 @@ class Order {
     required this.createdAt,
     required this.updatedAt,
     required this.products,
-    
   });
 
   factory Order.fromJson(Map<String, dynamic> json) {
     List<productModel> productsList = [];
     if (json['products'] != null) {
-      productsList = List<productModel>.from(json['products'].map((product) => productModel.fromJson(product)));
+      productsList = List<productModel>.from(
+          json['products'].map((product) => productModel.fromJson(product)));
     }
-
-  
 
     return Order(
       id: json['id'],
@@ -34,16 +31,15 @@ class Order {
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
       products: productsList,
-     
     );
   }
 }
+
 class OrdResponse {
   final List<Order> order;
-  final Map<String, int> total_price ;
-  
+  final Map<String, int> total_price;
 
-  OrdResponse({required this.order,required this.total_price} );
+  OrdResponse({required this.order, required this.total_price});
 
   factory OrdResponse.fromJson(Map<String, dynamic> json) {
     final List<dynamic> productsJson = json['order'];
@@ -53,9 +49,8 @@ class OrdResponse {
     final Map<String, int> total = Map.from(json['total_price']);
 
     return OrdResponse(
-     order:order,
-     total_price:total,
+      order: order,
+      total_price: total,
     );
   }
 }
-

@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:pharma/Screens/login.dart';
 import 'package:pharma/Utils/routers.dart';

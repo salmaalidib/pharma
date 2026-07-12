@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pharma/Components/textField.dart';
 import 'package:pharma/Provider/AuthProvider/auth_provider.dart';
-import 'package:pharma/Screens/Welcom.dart';
 import 'package:pharma/Screens/signUp.dart';
 import 'package:pharma/Components/button.dart';
 import 'package:pharma/Utils/snack_message.dart';

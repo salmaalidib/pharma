@@ -6,7 +6,6 @@ import 'package:pharma/Models/CartMod.dart';
 import 'package:pharma/Provider/AuthProvider/Database/db_provider.dart';
 import 'package:pharma/Screens/EmptyCartScreen.dart';
 import 'package:pharma/Services/addCartService.dart';
-import 'package:pharma/Services/deleFromCartSer.dart';
 import 'package:http/http.dart' as http;
 import 'package:pharma/Services/getCart.dart';
 import 'package:pharma/Services/orderService.dart';
@@ -213,8 +212,8 @@ class _MyCartState extends State<MyCart> {
                 _placeOrder();
               },
               style: ElevatedButton.styleFrom(
-                primary: primary, // Change the button color
-                onPrimary: Colors.white, // Change the text color
+                foregroundColor: Colors.white,
+                backgroundColor: primary, // Change the text color
                 padding: EdgeInsets.symmetric(
                     horizontal: 40, vertical: 10), // Change padding
                 textStyle: TextStyle(fontSize: 18), // Change text size

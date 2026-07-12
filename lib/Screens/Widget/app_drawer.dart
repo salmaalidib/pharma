@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:pharma/Screens/Cart.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -8,8 +6,12 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: Column(children: [AppBar(title: Text('MedShop'),),
-      Divider()]),
+      child: Column(children: [
+        AppBar(
+          title: Text('MedShop'),
+        ),
+        Divider()
+      ]),
     );
   }
 }

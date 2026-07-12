@@ -32,10 +32,12 @@ class _AddToMyFavoritState extends State<AddToMyFavorit> {
 
           if (isFavorite) {
             // Product is currently in favorites, remove it
-            await RemoveFromFavoritesService().removeFromFavorites(userToken, widget.productId);
+            await RemoveFromFavoritesService()
+                .removeFromFavorites(userToken, widget.productId);
           } else {
             // Product is not in favorites, add it
-            await AddToFavoritesService().addToFavorites(userToken, widget.productId);
+            await AddToFavoritesService()
+                .addToFavorites(userToken, widget.productId);
           }
 
           // Toggle the favorite state
@@ -46,7 +48,9 @@ class _AddToMyFavoritState extends State<AddToMyFavorit> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               backgroundColor: primary,
-              content: Text(isFavorite ? 'Product added to favorites' : 'Product removed from favorites'),
+              content: Text(isFavorite
+                  ? 'Product added to favorites'
+                  : 'Product removed from favorites'),
             ),
           );
         } catch (e) {
@@ -61,7 +65,9 @@ class _AddToMyFavoritState extends State<AddToMyFavorit> {
           padding: EdgeInsets.all(8.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: isFavorite ? const Color.fromARGB(255, 255, 255, 255) : Colors.white,
+            color: isFavorite
+                ? const Color.fromARGB(255, 255, 255, 255)
+                : Colors.white,
             border: Border.all(color: primary),
           ),
           child: Icon(
